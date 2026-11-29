@@ -209,6 +209,15 @@ FEATURED = [
       fact='API tests, DeepEval, Ragas and a Promptfoo red team feed one quality gate on every pull request, offline and free. Reworded questions give the honest number: 7 of 14 get "I don\'t have that information", but every answer stays grounded in its citation and none of 16 attacks leaks a secret.',
       text='A help-desk chatbot for a fictional climbing gym behind a FastAPI API, with staff-only secrets and a planted prompt injection in its knowledge base. Weekly, real local models answer and judge through Ollama in CI, and the run records where the model invents and where the judges disagree.',
       tags=['Python 3.13', 'FastAPI', 'DeepEval', 'Ragas', 'Promptfoo', 'Ollama']),
+ # Facts checked 29 Nov 2026 against main d47f873 (CI run 46267272641 green: 57 unit, 8 browser and 6 replayed agent tests).
+ # Real model: qwen2.5:14b, model run 46258397757, 2 of 6 runs through the quality gate, no false finding (README
+ # "What the recorded model did"). Card image: docs/images/agent-report.png (report.md of the replayed privacy run).
+ dict(n=27, badge='Testing agent', title='Bounded Testing Agent (MCP)', repo='bounded-testing-agent', wf='ci.yml', wfname='CI',
+      img='bounded-testing-agent', alt='Report of a replayed agent run: finding R5, the test user can read another customer\'s booking, with a database step and an API step as evidence', page='bounded-testing-agent',
+      report='docs/images/agent-report.png',
+      fact='Every action of the agent is bounded by code: tools behind an MCP server that enforces its own permissions, read-only SQL, a write limit, human approval for filing bugs, and evidence from two kinds of tool for every claim. Each guardrail is proved with a model that misbehaves on purpose, and the real 14b model passes 2 of 6 runs with no false finding.',
+      text='A testing agent that checks a small ticket-booking app against written requirements, one tool call at a time: browser, API, database, existing tests and an issue tracker. The app has four switchable defects and a decoy; real local-model runs are recorded and replayed in CI, which fails if the agent stops doing what the model did.',
+      tags=['Java 21', 'MCP', 'Ollama', 'Playwright', 'TestNG', 'SQLite']),
 ]
 
 MORE = [
@@ -274,6 +283,7 @@ CATEGORY_BY_REPO = {
     'wiremock-api-mocking': ['Web & API'],
     'healenium-self-healing-tests': ['Web & API'],
     'rag-chatbot-quality-gate': ['AI & LLM'],
+    'bounded-testing-agent': ['AI & LLM'],
     'pit-mutation-testing': ['Test quality'],
     'quicktheories-property-based-testing': ['Test quality'],
     'gatling-performance-testing': ['Performance'],
@@ -402,6 +412,12 @@ EVIDENCE_BY_REPO = {
         'url': 'https://github.com/niranjankagri/rag-chatbot-quality-gate/actions/runs/45834743767',
         'label': 'CI run on main',
         'result': 'On 26 Nov 2026 the quality gate passed on main: all 22 checks within their limits; pytest 174 passed, with 10 known misses as strict expected failures. Four real-model runs on the same day are in the README.',
+    },
+    'bounded-testing-agent': {
+        'date': '2026-11-29',
+        'url': 'https://github.com/niranjankagri/bounded-testing-agent/actions/runs/46267272641',
+        'label': 'CI run on main',
+        'result': 'On 29 Nov 2026 all three required jobs passed on main: 57 unit tests (every guardrail with a scripted model), 8 browser tests, and the 6 recorded real-model runs replayed, each ending exactly as the model\'s run did.',
     },
     'pit-mutation-testing': {
         'date': '2026-11-14',
@@ -624,6 +640,7 @@ REPORT_LABELS = {
     'wiremock-api-mocking': 'Test results by class',
     'healenium-self-healing-tests': 'Rejected heal screenshot',
     'rag-chatbot-quality-gate': 'API call screenshot',
+    'bounded-testing-agent': 'Agent run report screenshot',
     'pit-mutation-testing': 'PIT mutation report screenshot',
     'quicktheories-property-based-testing': 'README with the shrinking results table',
     'gatling-performance-testing': 'Gatling response-time chart screenshot',
@@ -662,6 +679,7 @@ COMPARISON_DETAILS = {
     'wiremock-api-mocking': ('HTTP client integration tests against mocked third-party APIs', 'WireMock on local ports; no browser matrix', 'Stub objects, strict request matching, scenarios and fault injection'),
     'healenium-self-healing-tests': ('Browser journeys across two releases of a demo shop, unit tests of the healing rules', 'Headless Chrome; Healenium backend in Docker', 'Self-healing driver behind page objects, a clear-winner rule, reviewed heals and a review gate, control run without healing'),
     'rag-chatbot-quality-gate': ('HTTP contract, retrieval, answer, attack and latency checks, plus unit tests of every grader', 'Offline on every pull request; real local models weekly through Ollama', 'One set of case files and graders feeds DeepEval, Ragas and Promptfoo; the gate is configuration'),
+    'bounded-testing-agent': ('Guardrail tests with a scripted model, app API and UI tests, replayed real-model agent runs', 'Headless Chromium; Ollama on the CI runner for the weekly model run', 'Tools behind an MCP server that enforces its own permissions; evidence check; record and replay'),
     'pit-mutation-testing': ('Unit tests measured by mutation testing', 'JVM unit tests; no browser matrix', 'Two suites with equal line coverage, boundary tables, exact assertions, 100% mutation gate'),
     'quicktheories-property-based-testing': ('Property-based and stateful unit tests', 'JVM unit tests; no browser matrix', 'Generated inputs, shrinking, oracles, round trips and a model check'),
     'gatling-performance-testing': ('HTTP smoke, load, capacity and workload-model tests', 'HTTP workload; no browser matrix', 'Endpoint objects, journeys, feeders and SLO assertions as a build gate'),
@@ -692,6 +710,7 @@ COMPARISON_LIMITATIONS = {
     'wiremock-api-mocking': 'The payment and shipping APIs are invented; a mock cannot notice a real API changing, which is what contract tests are for.',
     'healenium-self-healing-tests': 'The demo shop and its redesign are written for the project; healing quality on another application will differ, and reviewed heals still need fixing in the page objects.',
     'rag-chatbot-quality-gate': 'A lab: 44 cases and 19 sections; the required gate uses a generator that cannot invent, and the weekly small-model run is an indication, not a measurement.',
+    'bounded-testing-agent': 'The app under test is small and written for the project; the recorded model is a 14b model on a CPU runner that passes 2 of 6 runs, so the replays show the guardrails, not a capable agent.',
     'pit-mutation-testing': 'A small pricing module written for the project; mutation scores of real code bases are lower and take longer to compute.',
     'quicktheories-property-based-testing': 'QuickTheories 0.26 is no longer maintained, and shrinking with mixed generators depends on the JDK (documented in the repository).',
     'gatling-performance-testing': 'Load generator and API share one machine; the numbers compare models and catch regressions, not the capacity of a real system.',
