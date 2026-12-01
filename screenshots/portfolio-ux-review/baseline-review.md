@@ -49,3 +49,5 @@
 - 2026-11-27: Healenium controlled healing + project 26 (RAG chatbot quality gate): 16 captures from CI run 46002288717 compared with the expected ones: the project count 33 to 34 in header, hero, featured section and mobile menu; the Healenium card's new description in the related-projects box (desktop and mobile).
 
 - 2026-11-29: PR #33, CI run 46270258810: 12 captures differ only in the project count 34 -> 35 (each difference one digit-sized box, sizes unchanged; checked side by side). Nothing else changed.
+
+- 2026-12-01: PR 34: header and View all show 39 projects; hero and QI showcase updated to 33 repositories and the 1 Dec 2026 live report capture. Reviewed CI run 46632448929 expected/actual/difference images; no other change.

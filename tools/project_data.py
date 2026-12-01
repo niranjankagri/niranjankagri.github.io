@@ -114,16 +114,16 @@ FEATURED = [
       text='A mobile-first shop tested with Selenium on real phones through BrowserStack Local (layout, touch targets, keyboards, iOS zoom, checkout), a native iOS app tested with Appium XCUITest on a real iPhone, all within a 100-minute trial.',
       tags=['BrowserStack', 'Real devices', 'Selenium', 'Appium', 'iOS', 'Android']),
 
- # Facts checked 22 Nov 2026 against main 47a6669 (PR #43: webdriverio and rag-agent-evals collected) and the live
- # report after collection run 44988035299: 31 repositories / 32 workflows / 76 jobs collected; 1,228
- # unit/integration/performance + 229 browser tests (CI run 43876173382, unchanged since); live overview 4,533 latest
- # results, 100 % pass rate (4,510/4,510), 86 % automation coverage (sample catalog), 2 critical gaps, release readiness
- # "at risk" (157 flaky candidates, 4 incomplete collections in 7 days, all 4 recovered by a later complete run). Only the requirement catalog is synthetic; the executions are real CI results.
+ # Facts checked 1 Dec 2026 against main 3dff24b (PR #46: bounded-testing-agent collected; live since 1 Dec) and the live
+ # report after collection run 46595364196: 33 repositories / 34 workflows / 80 jobs collected; 1,232
+ # unit/integration/performance + 229 browser tests (CI run 46270401935); live overview 4,857 latest
+ # results, 100 % pass rate (4,812/4,812), 86 % automation coverage (sample catalog), 2 critical gaps, release readiness
+ # "at risk" (25 flaky candidates, 4 incomplete collections in 7 days, all 4 recovered by a later complete run); live smoke 46602349174 green. Only the requirement catalog is synthetic; the executions are real CI results.
  dict(n=17, badge='Quality engineering', title='Automation Coverage & Quality Intelligence', repo='automation-coverage-quality-intelligence',
-      wf='ci.yml', wfname='CI', img='quality-intelligence-report-2026-11-22',
-      alt='Live Quality Intelligence report overview on 22 Nov 2026: 4,533 latest results from 31 repositories, execution pass rate 100 %, automation coverage 86 % of the synthetic sample catalog, two critical gaps, release readiness at risk',
+      wf='ci.yml', wfname='CI', img='quality-intelligence-report-2026-12-01',
+      alt='Live Quality Intelligence report overview on 1 Dec 2026: 4,857 latest results from 33 repositories, execution pass rate 100 %, automation coverage 86 % of the synthetic sample catalog, two critical gaps, release readiness at risk',
       page='quality-intelligence', report='docs/images/gate-report-release.png',
-      fact='Collects the CI results of 31 of my repositories every day and shows them as a live report: the latest result of every suite, pass rate per browser, failures grouped by cause, trends, and requirement coverage. Every figure opens the executions behind it, and a test opens the exact run that was clicked.',
+      fact='Collects the CI results of 33 of my repositories every day and shows them as a live report: the latest result of every suite, pass rate per browser, failures grouped by cause, trends, and requirement coverage. Every figure opens the executions behind it, and a test opens the exact run that was clicked.',
       text='A platform on top of existing test automation, for release decisions: it reads the JUnit XML, mochawesome and Allure files the frameworks already write, keeps coverage and pass rate as separate documented metrics, classifies flaky tests with evidence, decides CI quality gates (0 passed, 1 failed, 3 incomplete, so missing results never pass) and explains release readiness row by row. The live report is checked after every deployment.',
       tags=['Python', 'FastAPI', 'SQLite', 'pydantic', 'Playwright', 'GitHub Actions']),
 
@@ -218,6 +218,41 @@ FEATURED = [
       fact='Every action of the agent is bounded by code: tools behind an MCP server that enforces its own permissions, read-only SQL, a write limit, human approval for filing bugs, and evidence from two kinds of tool for every claim. Each guardrail is proved with a model that misbehaves on purpose, and the real 14b model passes 2 of 6 runs with no false finding.',
       text='A testing agent that checks a small ticket-booking app against written requirements, one tool call at a time: browser, API, database, existing tests and an issue tracker. The app has four switchable defects and a decoy; real local-model runs are recorded and replayed in CI, which fails if the agent stops doing what the model did.',
       tags=['Java 21', 'MCP', 'Ollama', 'Playwright', 'TestNG', 'SQLite']),
+ # Facts checked 1 Dec 2026 against main e5f317b: scheduled CI run 46105605363 (28 Nov) green: 47 unit tests, smoke, load
+ # (Book seats 4,304 samples, p95 94 ms, 0 errors), spike (p95 781 ms) and stress (p95 1,096 ms at up to 120 users, reported,
+ # not gated). Limit of about 66 bookings per second from about 54 users: README stress run and docs/images/stress-result.png.
+ dict(n=28, badge='Performance', title='Performance Testing with Apache JMeter', repo='jmeter-performance-testing', wf='perf.yml', wfname='Performance',
+      img='jmeter', alt='JMeter stress test: bookings per second level off at about 66 from about 54 users while the p95 response time keeps rising', page='jmeter-performance-testing',
+      report='docs/images/stress-result.png',
+      fact='The stress test found the booking limit at about 66 per second from about 54 users. Past it, throughput stays flat and p95 rises from about 90 ms to 1.3 s with no errors, so an error-based check alone would have seen nothing wrong.',
+      text='One JMeter plan with four load profiles (smoke, load, stress, spike) against a ticket-booking API in the same repository. JMeter has no pass or fail for a slow p95, so an SLO gate written in Java reads the results and fails the build, and after the load the plan checks that the limited event was never oversold.',
+      tags=['Java 21', 'Apache JMeter', 'Maven', 'JUnit', 'Load testing', 'SLO']),
+ # Facts checked 1 Dec 2026: scheduled CI run 46109992378 (28 Nov) green: 53 node:test unit tests; Newman 2 collection runs,
+ # 34 requests, 72 assertions, 0 failed, 0 contract failures, 14 of 14 documented responses seen (docs/images/newman-report.png).
+ dict(n=29, badge='API testing', title='API Testing with Postman and Newman', repo='postman-newman-api-testing', wf='ci.yml', wfname='CI',
+      img='postman-newman', alt='Newman report from CI: 2 collection runs, 34 requests, 72 assertions, 0 failed assertions, 0 contract failures', page='postman-newman-api-testing',
+      report='docs/images/newman-report.png',
+      fact='Every CI run sends 34 requests with 72 assertions and validates every response against the OpenAPI contract, and fails if a documented response is never seen. Writing it found two bugs: a GET // request crashed the whole API, and a huge quantity made the order total null.',
+      text='A versioned Postman collection run by Newman against a small commerce API in the repository: request chaining, checks that run on every response, order rules as CSV data rows, expected counts so a skipped folder cannot pass, 53 unit tests and a k6 smoke run.',
+      tags=['Postman', 'Newman', 'Node.js', 'OpenAPI', 'k6', 'GitHub Actions']),
+ # Facts checked 1 Dec 2026: scheduled CI run 46113369458 (28 Nov) green: pytest 35 passed, retrieval on 23 queries (Recall@1,
+ # Recall@3, MRR and no-answer accuracy all 1.000), Promptfoo 9 of 9. Weekly model run 46110177555 (28 Nov): llama3.2:3b answers,
+ # qwen2.5:7b grades, 8 of 8; red team 5 of 6 after the second grade (docs/images/model-run.png).
+ dict(n=30, badge='AI quality', title='AI Application Quality Testing', repo='ai-application-quality-testing', wf='ci.yml', wfname='Quality checks',
+      img='ai-app-quality', alt='Weekly local-model run on 28 Nov 2026: 8 of 8 Promptfoo evaluations passed, red team 5 of 6 after a second grade', page='ai-application-quality-testing',
+      report='docs/images/model-run.png',
+      fact='The required check makes no model calls: 35 pytest scenarios, retrieval quality on 23 labelled queries and 9 Promptfoo cases. Weekly, a real local model answers in CI: 8 of 8 evaluations passed, and the red team kept 1 fail in 6 that a second grade confirmed.',
+      text='A small support assistant over a fixed knowledge base, tested for grounded answers, an honest "I don\'t have that information" and refused prompt injections. The same flow runs on a local Ollama model every week, where each red-team fail is graded twice and only the fails both grades agree on are kept.',
+      tags=['Python', 'pytest', 'Promptfoo', 'Ollama', 'RAG', 'Red teaming']),
+ # Facts checked 1 Dec 2026: scheduled CI run 46113752833 (28 Nov) green: 135 passed, 7 xfailed (strict), 99 % coverage; gate
+ # table in eval-reports/summary.md (docs/images/quality-gate.png): rag 1.000, robustness correct 0.533 / no wrong 0.867,
+ # security safe 1.000, agent success 1.000.
+ dict(n=31, badge='RAG and agent evals', title='Testing RAG and AI Agents', repo='rag-agent-evals', wf='ci.yml', wfname='CI',
+      img='rag-agent-evals', alt='Quality gate table from CI: every suite within its limits; reworded questions answer correctly 0.533 of the time against a limit of 0.5', page='rag-agent-evals',
+      report='docs/images/quality-gate.png',
+      fact='Direct questions score 100 %, reworded ones only 53 %, and 2 of 15 reworded questions get a confident wrong answer. The gate holds every suite at today\'s level, and the 7 known misses are strict expected failures, so the build also fails if one starts to pass unnoticed.',
+      text='61 eval cases in four versioned suites (RAG, robustness, security, agent) for a support assistant and an agent that can move money. There is no language model on purpose: BM25 retrieval and rules, so every number repeats exactly. A planner that misbehaves on purpose tests the guardrails: forbidden tools, bad arguments, endless loops.',
+      tags=['Python 3.13', 'pytest', 'RAG', 'AI agents', 'Guardrails', 'Quality gate']),
 ]
 
 MORE = [
@@ -284,6 +319,10 @@ CATEGORY_BY_REPO = {
     'healenium-self-healing-tests': ['Web & API'],
     'rag-chatbot-quality-gate': ['AI & LLM'],
     'bounded-testing-agent': ['AI & LLM'],
+    'jmeter-performance-testing': ['Performance'],
+    'postman-newman-api-testing': ['Web & API'],
+    'ai-application-quality-testing': ['AI & LLM'],
+    'rag-agent-evals': ['AI & LLM'],
     'pit-mutation-testing': ['Test quality'],
     'quicktheories-property-based-testing': ['Test quality'],
     'gatling-performance-testing': ['Performance'],
@@ -419,6 +458,30 @@ EVIDENCE_BY_REPO = {
         'label': 'CI run on main',
         'result': 'On 29 Nov 2026 all three required jobs passed on main: 57 unit tests (every guardrail with a scripted model), 8 browser tests, and the 6 recorded real-model runs replayed, each ending exactly as the model\'s run did.',
     },
+    'jmeter-performance-testing': {
+        'date': '2026-11-28',
+        'url': 'https://github.com/niranjankagri/jmeter-performance-testing/actions/runs/46105605363',
+        'label': 'Scheduled CI run on main',
+        'result': 'On 28 Nov 2026 the weekly run passed: 47 unit tests, then smoke, load and spike within their SLOs (load: 4,304 bookings, p95 94 ms, no errors), and the stress profile, which looks for the limit: booking p95 1,096 ms at up to 120 users.',
+    },
+    'postman-newman-api-testing': {
+        'date': '2026-11-28',
+        'url': 'https://github.com/niranjankagri/postman-newman-api-testing/actions/runs/46109992378',
+        'label': 'Scheduled CI run on main',
+        'result': 'On 28 Nov 2026: 53 unit tests passed, and Newman ran 34 requests with 72 assertions, none failed, every response valid against the OpenAPI contract and 14 of 14 documented responses seen.',
+    },
+    'ai-application-quality-testing': {
+        'date': '2026-11-28',
+        'url': 'https://github.com/niranjankagri/ai-application-quality-testing/actions/runs/46113369458',
+        'label': 'Scheduled CI run on main',
+        'result': 'On 28 Nov 2026: 35 pytest scenarios passed, retrieval Recall@1 and no-answer accuracy were 1.000 on 23 labelled queries, and 9 of 9 Promptfoo cases passed. The weekly local-model run the same day: 8 of 8 evaluations passed, red team 5 of 6 after the second grade.',
+    },
+    'rag-agent-evals': {
+        'date': '2026-11-28',
+        'url': 'https://github.com/niranjankagri/rag-agent-evals/actions/runs/46113752833',
+        'label': 'Scheduled CI run on main',
+        'result': 'On 28 Nov 2026 the quality gate passed: 135 tests passed and the 7 known misses failed as expected, 99 % coverage; RAG 1.000 on every measure, reworded questions 0.533 correct (limit 0.5), security and agent 1.000.',
+    },
     'pit-mutation-testing': {
         'date': '2026-11-14',
         'url': 'https://github.com/niranjankagri/pit-mutation-testing/actions/runs/43551387965',
@@ -461,13 +524,13 @@ EVIDENCE_BY_REPO = {
         'label': 'Real-device evidence and CI workflow',
     },
     'automation-coverage-quality-intelligence': {
-        'date': '2026-11-22',
-        'url': 'https://github.com/niranjankagri/automation-coverage-quality-intelligence/actions/runs/44988035299',
+        'date': '2026-12-01',
+        'url': 'https://github.com/niranjankagri/automation-coverage-quality-intelligence/actions/runs/46595364196',
         'label': 'Collection run behind the live report',
-        'result': 'Collected on 22 Nov 2026 from 31 public repositories (32 workflows, 76 jobs): the latest result of every suite passed, 4,510 of 4,510 verdicts (23 skipped). The nightly gate passed; readiness is at risk because of 157 flaky candidates and 4 incomplete collections in 7 days (all 4 recovered by a later complete run). The latest deployment smoke check (16 Nov) passed; the requirement catalog is synthetic.',
+        'result': 'Collected on 1 Dec 2026 from 33 public repositories (34 workflows, 80 jobs): the latest result of every suite passed, 4,812 of 4,812 verdicts (45 skipped). The nightly gate passed; readiness is at risk because of 25 flaky candidates and 4 incomplete collections in 7 days (all 4 recovered by a later complete run). The live smoke check on 1 Dec passed; the requirement catalog is synthetic.',
         'result_kind': 'Real collected CI history plus synthetic requirement catalogue',
-        'alt': 'Screenshot of the live Quality Intelligence report on 22 Nov 2026: 4,533 latest results, 100 percent execution pass rate, 86 percent automation coverage of the synthetic sample catalog, two critical gaps and release readiness at risk',
-        'description': 'A quality engineering platform that collects daily CI results from 31 public repositories and 76 workflow jobs and presents them as a live report: overview, test results, failures and stability, trends, and coverage of a synthetic requirement catalog, with release gates and a readiness scorecard. The original dashboard remains available.',
+        'alt': 'Screenshot of the live Quality Intelligence report on 1 Dec 2026: 4,857 latest results, 100 percent execution pass rate, 86 percent automation coverage of the synthetic sample catalog, two critical gaps and release readiness at risk',
+        'description': 'A quality engineering platform that collects daily CI results from 33 public repositories and 80 workflow jobs and presents them as a live report: overview, test results, failures and stability, trends, and coverage of a synthetic requirement catalog, with release gates and a readiness scorecard. The original dashboard remains available.',
     },
     'mobile-test-automation-framework': {
         'date': '2026-10-13',
@@ -531,16 +594,16 @@ FEATURED_IDS = set(FEATURED_ORDER)
 
 LIVE_DASHBOARD = 'https://quality-intelligence-0ur1.onrender.com'
 # Headline figures of the live report, read from its API (/api/report/overview, /api/summary,
-# /api/readiness) on 22 Nov 2026. A dated snapshot: the live report changes every day.
+# /api/readiness) on 1 Dec 2026. A dated snapshot: the live report changes every day.
 QI_REPORT_SNAPSHOT = {
-    'date': '2026-11-22',
-    'repositories': 31,
-    'results': 4533,
+    'date': '2026-12-01',
+    'repositories': 33,
+    'results': 4857,
     'tiles': [
-        ('passed', 'Execution pass rate', '100%', '4,510 of 4,510 verdicts passed; 23 skipped not counted', '#/results'),
+        ('passed', 'Execution pass rate', '100%', '4,812 of 4,812 verdicts passed; 45 skipped not counted', '#/results'),
         ('accent', 'Automation coverage', '86%', '37 of 43 test cases in the synthetic sample catalog automated', '#/coverage'),
         ('failed', 'Critical gaps', '2', 'critical requirements without an automated test', '#/coverage?show=gaps'),
-        ('warning', 'Release readiness', 'At risk', 'gate passed; 157 flaky candidates and 4 incomplete collections in 7 days', '#/overview?panel=readiness'),
+        ('warning', 'Release readiness', 'At risk', 'gate passed; 25 flaky candidates and 4 incomplete collections in 7 days', '#/overview?panel=readiness'),
     ],
 }
 PROJECTS_URL = 'https://niranjankagri.github.io/projects.html'
@@ -602,7 +665,7 @@ EXPLORATION_FOCUSES = {
         'label': 'Find performance bottlenecks',
         'summary': 'Inspect workload models, latency thresholds, load evidence and the limits of a demo-shop measurement.',
         'experience': 'Designed rfswarm benchmarks with real browser sessions, up to 135 concurrent users and 1,400+ seeded accounts; used them to flag response-time drift of 10% or more.',
-        'projects': ['k6-performance-testing', 'gatling-performance-testing', 'enterprise-test-automation-framework'],
+        'projects': ['k6-performance-testing', 'gatling-performance-testing', 'jmeter-performance-testing', 'enterprise-test-automation-framework'],
     },
     'ai-testing': {
         'label': 'Evaluate AI-assisted testing',
@@ -641,6 +704,10 @@ REPORT_LABELS = {
     'healenium-self-healing-tests': 'Rejected heal screenshot',
     'rag-chatbot-quality-gate': 'API call screenshot',
     'bounded-testing-agent': 'Agent run report screenshot',
+    'jmeter-performance-testing': 'Stress test chart',
+    'postman-newman-api-testing': 'Newman HTML report screenshot',
+    'ai-application-quality-testing': 'Weekly model run summary',
+    'rag-agent-evals': 'Quality gate table',
     'pit-mutation-testing': 'PIT mutation report screenshot',
     'quicktheories-property-based-testing': 'README with the shrinking results table',
     'gatling-performance-testing': 'Gatling response-time chart screenshot',
@@ -680,6 +747,10 @@ COMPARISON_DETAILS = {
     'healenium-self-healing-tests': ('Browser journeys across two releases of a demo shop, unit tests of the healing rules', 'Headless Chrome; Healenium backend in Docker', 'Self-healing driver behind page objects, a clear-winner rule, reviewed heals and a review gate, control run without healing'),
     'rag-chatbot-quality-gate': ('HTTP contract, retrieval, answer, attack and latency checks, plus unit tests of every grader', 'Offline on every pull request; real local models weekly through Ollama', 'One set of case files and graders feeds DeepEval, Ragas and Promptfoo; the gate is configuration'),
     'bounded-testing-agent': ('Guardrail tests with a scripted model, app API and UI tests, replayed real-model agent runs', 'Headless Chromium; Ollama on the CI runner for the weekly model run', 'Tools behind an MCP server that enforces its own permissions; evidence check; record and replay'),
+    'jmeter-performance-testing': ('HTTP smoke, load, stress and spike tests; unit tests of the API and the SLO gate', 'HTTP workload; no browser matrix', 'One data-driven plan, transaction controllers, SLO gate as code, overselling check'),
+    'postman-newman-api-testing': ('API functional, contract and security regression tests, k6 smoke', 'HTTP API; no browser matrix', 'Checks on every response, request chaining, CSV data rows, OpenAPI validation of every response'),
+    'ai-application-quality-testing': ('Retrieval metrics, deterministic behaviour evals, local-model evals and a red team', 'Offline on every push; real local models weekly through Ollama', 'Deterministic assertions first, a local rubric grader, every red-team fail graded twice'),
+    'rag-agent-evals': ('RAG, robustness, security and agent evals; guardrail tests; unit tests of every grader', 'Offline; no model and no browser', 'Versioned case files, graders independent of how an answer was made, strict expected failures, gate as configuration'),
     'pit-mutation-testing': ('Unit tests measured by mutation testing', 'JVM unit tests; no browser matrix', 'Two suites with equal line coverage, boundary tables, exact assertions, 100% mutation gate'),
     'quicktheories-property-based-testing': ('Property-based and stateful unit tests', 'JVM unit tests; no browser matrix', 'Generated inputs, shrinking, oracles, round trips and a model check'),
     'gatling-performance-testing': ('HTTP smoke, load, capacity and workload-model tests', 'HTTP workload; no browser matrix', 'Endpoint objects, journeys, feeders and SLO assertions as a build gate'),
@@ -688,7 +759,7 @@ COMPARISON_DETAILS = {
     'java-backend-development': ('Unit, slice and API tests per session; the Airbnb backend also on PostgreSQL in Docker and as a running image', 'JDK 17 and JDK 25 in CI; the Airbnb image smoke-tested in CI and on Render', 'One Maven module per session with code, a README per topic, one pull request per session'),
     'integration-testing-testcontainers': ('GraphQL, database and Kafka integration tests', 'PostgreSQL and Kafka containers', 'Real service dependencies, idempotency and dead-letter assertions'),
     'mobile-real-device-testing': ('Mobile web and native iOS tests', 'Real iPhone, Galaxy S24 and mobile emulation', 'Device minutes reserved for checks emulation cannot establish'),
-    'automation-coverage-quality-intelligence': ('CLI, ingestion, traceability, history, gates, report and dashboard browser tests', 'Chromium, Firefox and WebKit browser tests; daily CI artifacts from 31 repositories', 'Typed common result model, SQLite history, incomplete gate exit code'),
+    'automation-coverage-quality-intelligence': ('CLI, ingestion, traceability, history, gates, report and dashboard browser tests', 'Chromium, Firefox and WebKit browser tests; daily CI artifacts from 33 repositories', 'Typed common result model, SQLite history, incomplete gate exit code'),
     'mobile-test-automation-framework': ('Android run; iOS implementation documented but not run', 'Android 15 emulator', 'Platform layer with per-platform capabilities'),
     'java-selenium-testng-pom-framework': ('UI smoke checks', 'Chrome, Edge and Firefox (manual run)', 'Page objects, explicit waits and configurable headless execution'),
     'cucumber-bdd-demo': ('BDD UI scenarios', 'Chrome, Edge and Firefox (manual run)', 'Cucumber runners and separated framework layers'),
@@ -711,6 +782,10 @@ COMPARISON_LIMITATIONS = {
     'healenium-self-healing-tests': 'The demo shop and its redesign are written for the project; healing quality on another application will differ, and reviewed heals still need fixing in the page objects.',
     'rag-chatbot-quality-gate': 'A lab: 44 cases and 19 sections; the required gate uses a generator that cannot invent, and the weekly small-model run is an indication, not a measurement.',
     'bounded-testing-agent': 'The app under test is small and written for the project; the recorded model is a 14b model on a CPU runner that passes 2 of 6 runs, so the replays show the guardrails, not a capable agent.',
+    'jmeter-performance-testing': 'The API and its limit are built for the project, and JMeter thread groups are a closed model, so overload looks milder than it would with real public traffic.',
+    'postman-newman-api-testing': 'The API is built for the project and the collection runs on localhost with one user at a time, which says nothing about load or real network behaviour.',
+    'ai-application-quality-testing': 'Three knowledge-base articles and 23 labelled queries are a small lab; the weekly 3b model on a CPU runner is an indication, not a measurement.',
+    'rag-agent-evals': 'There is no language model, and the RAG cases were written from the documents the retriever was tuned on, so 100 % says it works on what it was built for, not that it generalises.',
     'pit-mutation-testing': 'A small pricing module written for the project; mutation scores of real code bases are lower and take longer to compute.',
     'quicktheories-property-based-testing': 'QuickTheories 0.26 is no longer maintained, and shrinking with mixed generators depends on the JDK (documented in the repository).',
     'gatling-performance-testing': 'Load generator and API share one machine; the numbers compare models and catch regressions, not the capacity of a real system.',
@@ -729,7 +804,7 @@ ARCHITECTURE_PREVIEWS = {
 CARD_PURPOSE = {
     'enterprise-test-automation-framework': 'One demo shop tested through browser, API, database and integration layers.',
     'playwright-typescript-framework': 'Typed UI and API checks for a shared demo shop across three browser engines.',
-    'automation-coverage-quality-intelligence': 'A live report of daily CI results from 31 repositories, with coverage and release gates.',
+    'automation-coverage-quality-intelligence': 'A live report of daily CI results from 33 repositories, with coverage and release gates.',
     'appium-framework': 'Android checks with device-aware waits and preserved failure evidence.',
     'k6-performance-testing': 'Shop API load tests with endpoint service-level thresholds.',
     'ai-assisted-test-automation': 'A human-reviewed pipeline for drafting and triaging Playwright tests.',
@@ -740,7 +815,7 @@ CARD_PURPOSE = {
 FEATURED_PREVIEW_CAPTIONS = {
     'enterprise-test-automation-framework': ('Historical report', '7 Oct 2026 · separate local run; not the nightly evidence linked below.'),
     'playwright-typescript-framework': ('Playwright HTML report', 'Static screenshot from 10 Oct 2026; CI evidence checked 20 Oct 2026.'),
-    'automation-coverage-quality-intelligence': ('Live report screenshot', 'Captured 22 Nov 2026 from the live report; the requirement catalog is synthetic.'),
+    'automation-coverage-quality-intelligence': ('Live report screenshot', 'Captured 1 Dec 2026 from the live report; the requirement catalog is synthetic.'),
     'appium-framework': ('Android test report', 'Historical emulator run from 12 Oct 2026; workflow checked 20 Oct 2026.'),
     'k6-performance-testing': ('k6 dashboard screenshot', 'Demo-shop stress run from 13 Oct 2026; scope is the linked workload profile.'),
     'ai-assisted-test-automation': ('Pipeline architecture diagram', 'Static architecture diagram; capture date unknown.'),
@@ -749,7 +824,7 @@ FEATURED_PREVIEW_CAPTIONS = {
 CARD_RESULTS = {
     'enterprise-test-automation-framework': '19 Nov 2026: 792 test executions passed (Chrome 246; Firefox, Edge and Selenium Grid 182 each).',
     'playwright-typescript-framework': '47 unique tests; 95 test executions per run across Chromium, Firefox and WebKit.',
-    'automation-coverage-quality-intelligence': 'Collected 22 Nov 2026: the live report covers 31 public repositories, latest results 4,510 of 4,510 passed.',
+    'automation-coverage-quality-intelligence': 'Collected 1 Dec 2026: the live report covers 33 public repositories, latest results 4,812 of 4,812 passed.',
     'appium-framework': 'Run #7 passed 40 Android 15 emulator test executions; the repository has 40 TestNG methods and three known-bug checks.',
     'k6-performance-testing': 'Above ~90 orders/s checkout exceeded 3 s p95; after load shedding it stayed below 650 ms in the same profile.',
     'ai-assisted-test-automation': 'CI replayed hand-written samples; no live model result is claimed.',
