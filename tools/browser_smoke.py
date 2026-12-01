@@ -1076,7 +1076,7 @@ def exercise(
                     )
                 page.locator('.not-found a[href="/projects.html"]').click()
                 page.wait_for_url("**/projects.html")
-                assert page.locator("#project-grid .project-card").count() == 35
+                assert page.locator("#project-grid .project-card").count() == 39
                 page.goto(base_url.rstrip("/") + missing_route)
                 page.locator('.not-found a[href="/"]').click()
                 page.wait_for_url(base_url.rstrip("/") + "/")
