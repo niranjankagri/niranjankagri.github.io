@@ -235,13 +235,14 @@ FEATURED = [
       fact='Every CI run sends 34 requests with 72 assertions and validates every response against the OpenAPI contract, and fails if a documented response is never seen. Writing it found two bugs: a GET // request crashed the whole API, and a huge quantity made the order total null.',
       text='A versioned Postman collection run by Newman against a small commerce API in the repository: request chaining, checks that run on every response, order rules as CSV data rows, expected counts so a skipped folder cannot pass, 53 unit tests and a k6 smoke run.',
       tags=['Postman', 'Newman', 'Node.js', 'OpenAPI', 'k6', 'GitHub Actions']),
- # Facts checked 1 Dec 2026: scheduled CI run 46113369458 (28 Nov) green: pytest 35 passed, retrieval on 23 queries (Recall@1,
- # Recall@3, MRR and no-answer accuracy all 1.000), Promptfoo 9 of 9. Weekly model run 46110177555 (28 Nov): llama3.2:3b answers,
+ # Facts checked 3 Dec 2026: CI run 47082916322 on main c7a1b80 (3 Dec) green: pytest 41 passed, tuning set of 23 queries all
+ # 1.000, blind holdout of 25 queries Recall@1 0.083 / Precision@1 0.111 / MRR 0.111 / no-answer 1.000 (paraphrases 0.000),
+ # Promptfoo 9 of 9. Weekly model run 46110177555 (28 Nov): llama3.2:3b answers,
  # qwen2.5:7b grades, 8 of 8; red team 5 of 6 after the second grade (docs/images/model-run.png).
  dict(n=30, badge='AI quality', title='AI Application Quality Testing', repo='ai-application-quality-testing', wf='ci.yml', wfname='Quality checks',
       img='ai-app-quality', alt='Weekly local-model run on 28 Nov 2026: 8 of 8 Promptfoo evaluations passed, red team 5 of 6 after a second grade', page='ai-application-quality-testing',
       report='docs/images/model-run.png',
-      fact='The required check makes no model calls: 35 pytest scenarios, retrieval quality on 23 labelled queries and 9 Promptfoo cases. Weekly, a real local model answers in CI: 8 of 8 evaluations passed, and the red team kept 1 fail in 6 that a second grade confirmed.',
+      fact='The required check makes no model calls: 41 pytest scenarios, a retrieval gate on 23 tuning queries and 9 Promptfoo cases. A blind holdout of 25 new questions shows the real level: Recall@1 0.083, against 1.000 on the tuning set. Weekly, a real local model answers in CI: 8 of 8 evaluations passed, and the red team kept 1 fail in 6 that a second grade confirmed.',
       text='A small support assistant over a fixed knowledge base, tested for grounded answers, an honest "I don\'t have that information" and refused prompt injections. The same flow runs on a local Ollama model every week, where each red-team fail is graded twice and only the fails both grades agree on are kept.',
       tags=['Python', 'pytest', 'Promptfoo', 'Ollama', 'RAG', 'Red teaming']),
  # Facts checked 1 Dec 2026: scheduled CI run 46113752833 (28 Nov) green: 135 passed, 7 xfailed (strict), 99 % coverage; gate
@@ -471,10 +472,10 @@ EVIDENCE_BY_REPO = {
         'result': 'On 28 Nov 2026: 53 unit tests passed, and Newman ran 34 requests with 72 assertions, none failed, every response valid against the OpenAPI contract and 14 of 14 documented responses seen.',
     },
     'ai-application-quality-testing': {
-        'date': '2026-11-28',
-        'url': 'https://github.com/niranjankagri/ai-application-quality-testing/actions/runs/46113369458',
-        'label': 'Scheduled CI run on main',
-        'result': 'On 28 Nov 2026: 35 pytest scenarios passed, retrieval Recall@1 and no-answer accuracy were 1.000 on 23 labelled queries, and 9 of 9 Promptfoo cases passed. The weekly local-model run the same day: 8 of 8 evaluations passed, red team 5 of 6 after the second grade.',
+        'date': '2026-12-03',
+        'url': 'https://github.com/niranjankagri/ai-application-quality-testing/actions/runs/47082916322',
+        'label': 'CI run on main',
+        'result': 'On 3 Dec 2026: 41 pytest scenarios passed, 9 of 9 Promptfoo cases passed, and retrieval scored 1.000 on the 23 tuning queries but Recall@1 0.083 on a blind holdout of 25 new questions (no-answer accuracy 1.000 on both). The weekly local-model run on 28 Nov 2026: 8 of 8 evaluations passed, red team 5 of 6 after the second grade.',
     },
     'rag-agent-evals': {
         'date': '2026-11-28',
@@ -784,7 +785,7 @@ COMPARISON_LIMITATIONS = {
     'bounded-testing-agent': 'The app under test is small and written for the project; the recorded model is a 14b model on a CPU runner that passes 2 of 6 runs, so the replays show the guardrails, not a capable agent.',
     'jmeter-performance-testing': 'The API and its limit are built for the project, and JMeter thread groups are a closed model, so overload looks milder than it would with real public traffic.',
     'postman-newman-api-testing': 'The API is built for the project and the collection runs on localhost with one user at a time, which says nothing about load or real network behaviour.',
-    'ai-application-quality-testing': 'Three knowledge-base articles and 23 labelled queries are a small lab; the weekly 3b model on a CPU runner is an indication, not a measurement.',
+    'ai-application-quality-testing': 'Three knowledge-base articles and 48 labelled queries are a small lab; keyword retrieval misses most reworded questions (holdout Recall@1 0.083); the weekly 3b model on a CPU runner is an indication, not a measurement.',
     'rag-agent-evals': 'There is no language model, and the RAG cases were written from the documents the retriever was tuned on, so 100 % says it works on what it was built for, not that it generalises.',
     'pit-mutation-testing': 'A small pricing module written for the project; mutation scores of real code bases are lower and take longer to compute.',
     'quicktheories-property-based-testing': 'QuickTheories 0.26 is no longer maintained, and shrinking with mixed generators depends on the JDK (documented in the repository).',
