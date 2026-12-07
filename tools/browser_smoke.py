@@ -724,8 +724,8 @@ def exercise(
             assert page.locator(".engineering-story").count() == 1
             story = page.locator(".engineering-story")
             assert "public demo shop is shared and mutable" in story.inner_text()
-            assert "47 unique tests" in story.inner_text()
-            assert "95 test executions" in story.inner_text()
+            assert "51 unique tests" in story.inner_text()
+            assert "99 test executions" in story.inner_text()
             exercise_architecture(page, base_url, "/projects/enterprise.html", 5)
             exercise_architecture(
                 page, base_url, "/projects/quality-intelligence.html", 6

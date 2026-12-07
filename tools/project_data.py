@@ -10,8 +10,8 @@ FEATURED = [
       tags=['Java 17', 'Selenium 4', 'REST Assured', 'JDBC', 'Allure', 'Docker']),
  dict(n=2, badge='Web + API', title='Playwright + TypeScript Framework', repo='playwright-typescript-framework', wf='ci.yml', wfname='CI',
       img='playwright-ts', alt='Playwright HTML report listing API tests with their tags', page='playwright-typescript', report='docs/images/report-overview.png',
-      fact='47 unique tests; 95 test executions per full run: 23 API tests once, plus 24 UI tests on each of Chromium, Firefox and WebKit.',
-      text='Page objects with a header component, typed API clients with zod contracts, login through the API, network mocking; CI runs lint and type checks first, then four parallel jobs.',
+      fact='51 unique tests; 99 test executions per full run: 23 API tests once, 24 UI tests on each of Chromium, Firefox and WebKit, and 4 visual regression tests.',
+      text='Page objects with a header component, typed API clients with zod contracts, login through the API, network mocking, visual regression with screenshot baselines; CI runs lint and type checks first, then sharded parallel jobs.',
       tags=['Playwright Test', 'TypeScript', 'zod', 'ESLint', 'GitHub Actions']),
  dict(n=3, badge='Web + API', title='Playwright for Java Framework', repo='playwright-framework', wf='tests.yml', wfname='Tests',
       img='playwright-java', alt='Playwright for Java HTML report with summary and test groups', page='playwright-java', report='docs/images/html-report.png',
@@ -364,9 +364,9 @@ EVIDENCE_BY_REPO = {
         'result_kind': 'Historical workflow run · verified 20 Nov 2026',
     },
     'playwright-typescript-framework': {
-        'date': '2026-11-19',
-        'url': 'https://github.com/niranjankagri/playwright-typescript-framework/actions/runs/44522286075',
-        'label': 'CI run #73 on main (nightly, 19 Nov 2026)',
+        'date': '2026-12-07',
+        'url': 'https://github.com/niranjankagri/playwright-typescript-framework/actions/runs/47771551551',
+        'label': 'CI run #101 on main (7 Dec 2026, with the visual tests)',
     },
     'playwright-framework': {
         'date': '2026-11-19',
@@ -826,7 +826,7 @@ FEATURED_PREVIEW_CAPTIONS = {
 
 CARD_RESULTS = {
     'enterprise-test-automation-framework': '19 Nov 2026: 792 test executions passed (Chrome 246; Firefox, Edge and Selenium Grid 182 each).',
-    'playwright-typescript-framework': '47 unique tests; 95 test executions per run across Chromium, Firefox and WebKit.',
+    'playwright-typescript-framework': '51 unique tests; 99 test executions per run across Chromium, Firefox, WebKit and visual checks.',
     'automation-coverage-quality-intelligence': 'Collected 1 Dec 2026: the live report covers 33 public repositories, latest results 4,812 of 4,812 passed.',
     'appium-framework': 'Run #7 passed 40 Android 15 emulator test executions; the repository has 40 TestNG methods and three known-bug checks.',
     'k6-performance-testing': 'Above ~90 orders/s checkout exceeded 3 s p95; after load shedding it stayed below 650 ms in the same profile.',
