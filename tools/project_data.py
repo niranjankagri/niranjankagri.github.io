@@ -418,14 +418,14 @@ EVIDENCE_BY_REPO = {
     'ai-assisted-test-automation': {
         'date': '2026-12-09',
         'url': 'https://github.com/niranjankagri/ai-assisted-test-automation/actions/runs/47744122004',
-        'label': 'Scheduled CI run #44 (7 Dec 2026, hand-written sample answers)',
+        'label': 'CI run #44 (hand-written sample answers)',
         'result': 'CI passed on labelled, hand-written sample answers; no live model result is claimed.',
         'result_kind': 'Recorded CI replay',
     },
     'llm-feature-testing': {
         'date': '2026-12-09',
         'url': 'https://github.com/niranjankagri/llm-feature-testing/actions/runs/47748019197',
-        'label': 'Scheduled CI run #41 (7 Dec 2026, hand-written sample answers)',
+        'label': 'CI run #41 (hand-written sample answers)',
         'result': 'CI replayed hand-written samples with planted flaws; no live model result is claimed.',
         'result_kind': 'Recorded CI replay',
     },
