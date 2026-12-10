@@ -55,3 +55,5 @@
 - 2026-12-09: PR #39 evidence refresh (9 Dec): featured cards show the new evidence dates/labels (enterprise #146, AI CI run #44) with footers aligned; architecture, case-footer and related-projects mobile captures have no visible change (background shift after case-study text length changed). 10 captures reviewed side by side from CI run 48230929974.
 
 - 2026-12-10: PR #41, CI run 48543589006: 12 captures differ only in the project count 39 -> 40 (each difference one digit-sized box, at most 26x13 px, sizes unchanged; checked side by side). Nothing else changed.
+
+- 2026-12-10: 2026-12-10: PR #42, CI run 48573598644: 12 captures differ only in the project count 40 -> 41 (each difference one digit-sized box, at most 13x13 px, sizes unchanged; checked side by side). Nothing else changed.
