@@ -257,6 +257,15 @@ FEATURED = [
       fact='Direct questions score 100 %, reworded ones only 53 %, and 2 of 15 reworded questions get a confident wrong answer. The gate holds every suite at today\'s level, and the 7 known misses are strict expected failures, so the build also fails if one starts to pass unnoticed.',
       text='61 eval cases in four versioned suites (RAG, robustness, security, agent) for a support assistant and an agent that can move money. There is no language model on purpose: BM25 retrieval and rules, so every number repeats exactly. A planner that misbehaves on purpose tests the guardrails: forbidden tools, bad arguments, endless loops.',
       tags=['Python 3.13', 'pytest', 'RAG', 'AI agents', 'Guardrails', 'Quality gate']),
+ # Facts checked 10 Dec 2026 against main d341321 (CI run 48540151930 green, both jobs): 71 feature tests (74 runs: the
+ # virtual-thread tests again on JDK 25), 66 features, 41 JEPs, 6 report tests; pinning measured 1019 ms on JDK 21 and
+ # 221 ms on JDK 25 in CI. Card image: docs/images/report-overview.png (the HTML feature report).
+ dict(n=32, badge='Java versions', title='Java Features from 8 to 27, Proven on Each JDK', repo='java-version-features', wf='ci.yml', wfname='CI',
+      img='java-version-features', alt='Feature report from CI: 66 features, 41 JEPs, every run passed, on JDKs 8, 11, 17, 21, 25 and 27', page='java-version-features',
+      report='docs/images/report-overview.png',
+      fact='Each module is compiled and tested by the JDK of its own release through Maven toolchains, so the Java 8 code really runs on Java 8. The same virtual-thread test runs on JDK 21 and 25: five threads sleeping inside synchronized take 1,019 ms when pinned and 221 ms after JEP 491.',
+      text='One small shop domain written in six modules, Java 8, 11, 17, 21, 25 and 27, each with the features since the one before and a test per feature naming its release and JEP. A JUnit extension logs every test with the JDK it ran on, and the build turns the logs into one HTML report; Java 27 runtime defaults are checked against the JVM, not taken from articles.',
+      tags=['Java 8 to 27', 'Maven toolchains', 'JUnit 5', 'Virtual threads', 'Records', 'GitHub Actions']),
 ]
 
 MORE = [
@@ -327,6 +336,7 @@ CATEGORY_BY_REPO = {
     'postman-newman-api-testing': ['Web & API'],
     'ai-application-quality-testing': ['AI & LLM'],
     'rag-agent-evals': ['AI & LLM'],
+    'java-version-features': ['Learning Labs', 'CI/CD'],
     'pit-mutation-testing': ['Test quality'],
     'quicktheories-property-based-testing': ['Test quality'],
     'gatling-performance-testing': ['Performance'],
@@ -485,6 +495,12 @@ EVIDENCE_BY_REPO = {
         'url': 'https://github.com/niranjankagri/rag-agent-evals/actions/runs/46113752833',
         'label': 'Scheduled CI run on main',
         'result': 'On 28 Nov 2026 the quality gate passed: 135 tests passed and the 7 known misses failed as expected, 99 % coverage; RAG 1.000 on every measure, reworded questions 0.533 correct (limit 0.5), security and agent 1.000.',
+    },
+    'java-version-features': {
+        'date': '2026-12-10',
+        'url': 'https://github.com/niranjankagri/java-version-features/actions/runs/48540151930',
+        'label': 'CI run on main',
+        'result': 'On 10 Dec 2026 both required jobs passed on main: every module compiled and tested on its own JDK (8, 11, 17, 21, 25, 27), 74 feature runs, and the same build on one JDK 27 with --release per module.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-09',
@@ -713,6 +729,7 @@ REPORT_LABELS = {
     'postman-newman-api-testing': 'Newman HTML report screenshot',
     'ai-application-quality-testing': 'Weekly model run summary',
     'rag-agent-evals': 'Quality gate table',
+    'java-version-features': 'HTML feature report screenshot',
     'pit-mutation-testing': 'PIT mutation report screenshot',
     'quicktheories-property-based-testing': 'README with the shrinking results table',
     'gatling-performance-testing': 'Gatling response-time chart screenshot',
@@ -756,6 +773,7 @@ COMPARISON_DETAILS = {
     'postman-newman-api-testing': ('API functional, contract and security regression tests, k6 smoke', 'HTTP API; no browser matrix', 'Checks on every response, request chaining, CSV data rows, OpenAPI validation of every response'),
     'ai-application-quality-testing': ('Retrieval benchmarks, indirect-injection defences, deterministic and local-model evals and a red team', 'Offline on every push; real local models weekly through Ollama', 'Deterministic assertions first, a local rubric grader, every red-team fail graded twice'),
     'rag-agent-evals': ('RAG, robustness, security and agent evals; guardrail tests; unit tests of every grader', 'Offline; no model and no browser', 'Versioned case files, graders independent of how an answer was made, strict expected failures, gate as configuration'),
+    'java-version-features': ('One test per Java feature, 8 to 27, plus runtime defaults read from the JVM', 'Temurin JDK 8, 11, 17, 21, 25 and 27 through Maven toolchains', 'A tagged test per feature, a JUnit extension logging each run with its JDK, a generated HTML report'),
     'pit-mutation-testing': ('Unit tests measured by mutation testing', 'JVM unit tests; no browser matrix', 'Two suites with equal line coverage, boundary tables, exact assertions, 100% mutation gate'),
     'quicktheories-property-based-testing': ('Property-based and stateful unit tests', 'JVM unit tests; no browser matrix', 'Generated inputs, shrinking, oracles, round trips and a model check'),
     'gatling-performance-testing': ('HTTP smoke, load, capacity and workload-model tests', 'HTTP workload; no browser matrix', 'Endpoint objects, journeys, feeders and SLO assertions as a build gate'),
@@ -791,6 +809,7 @@ COMPARISON_LIMITATIONS = {
     'postman-newman-api-testing': 'The API is built for the project and the collection runs on localhost with one user at a time, which says nothing about load or real network behaviour.',
     'ai-application-quality-testing': 'Three knowledge-base articles and 48 labelled queries are a small lab; hybrid retrieval still misses most reworded questions (holdout Recall@1 0.361); the weekly 3b model on a CPU runner is an indication, not a measurement.',
     'rag-agent-evals': 'There is no language model, and the RAG cases were written from the documents the retriever was tuned on, so 100 % says it works on what it was built for, not that it generalises.',
+    'java-version-features': 'A showcase, not a migration of a real code base; releases 12, 13, 18, 19 and 20 have no feature of their own in it yet, and the HTTP/3 test builds a client without a QUIC server.',
     'pit-mutation-testing': 'A small pricing module written for the project; mutation scores of real code bases are lower and take longer to compute.',
     'quicktheories-property-based-testing': 'QuickTheories 0.26 is no longer maintained, and shrinking with mixed generators depends on the JDK (documented in the repository).',
     'gatling-performance-testing': 'Load generator and API share one machine; the numbers compare models and catch regressions, not the capacity of a real system.',
