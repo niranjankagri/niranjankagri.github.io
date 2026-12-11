@@ -98,7 +98,7 @@ FEATURED = [
       text='OWASP ZAP baseline and full scans of a hardened and a vulnerable build on a private Docker network, a rules file with FAIL/WARN/IGNORE decisions, a verdict job in CI, and API tests for IDOR, mass assignment and brute force.',
       tags=['OWASP ZAP', 'DAST', 'OWASP Top 10', 'Docker', 'TypeScript', 'GitHub Actions']),
 
- # Facts checked 11 Dec 2026: CI run 48722882696 green; 51 tests (34 against real PostgreSQL 18 + Kafka 4.1 containers, 17 unit tests); five mutation checks.
+ # Facts checked 11 Dec 2026: CI run 48727653777 green; 56 tests (38 against real PostgreSQL 18 + Kafka 4.1 containers, 18 unit tests); nine mutation checks.
  dict(n=15, badge='Integration testing', title='Integration Testing with Testcontainers (Kafka, GraphQL)', repo='integration-testing-testcontainers', wf='ci.yml', wfname='CI',
       img='testcontainers', alt='Overview of the integration tests: what each test class proves and how events are handled', page='integration-testing-testcontainers',
       report='docs/images/test-overview.png',
@@ -551,8 +551,8 @@ EVIDENCE_BY_REPO = {
     },
     'integration-testing-testcontainers': {
         'date': '2026-12-11',
-        'url': 'https://github.com/niranjankagri/integration-testing-testcontainers/actions/runs/48722882696',
-        'label': 'CI run #66 on main (11 Dec 2026)',
+        'url': 'https://github.com/niranjankagri/integration-testing-testcontainers/actions/runs/48727653777',
+        'label': 'CI run #69 on main (11 Dec 2026)',
     },
     'mobile-real-device-testing': {
         'date': '2026-12-08',
