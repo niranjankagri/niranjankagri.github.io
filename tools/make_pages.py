@@ -674,7 +674,7 @@ PAGES = {
   run='<pre><code>mvnw.cmd verify                 :: 139 tests, 70 of them with real containers (Docker needed)\nmvnw.cmd spring-boot:test-run   :: the service with the same containers, GraphiQL at /graphiql</code></pre>',
   results=fig('https://raw.githubusercontent.com/niranjankagri/integration-testing-testcontainers/main/docs/images/test-overview.png',
               'Overview of the integration tests',
-              'What each test class proves, and the event-handling cases the tests pin down.'),
+              'What each of the 20 test classes proves and how: 139 tests, 70 of them against real containers.'),
   ci='<p>On every push: the full suite on GitHub\'s Ubuntu runner, which has Docker, so the containers start exactly as on a laptop. The job summary lists each test class with its counts and time.</p>',
   limits=['Lost events are found only while Kafka still keeps them (7 days by default)',
           'One service: nothing proves that the payment service keeps to the event schemas; the Pact project shows consumer-driven contracts for HTTP APIs'],
