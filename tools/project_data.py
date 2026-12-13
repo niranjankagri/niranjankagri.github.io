@@ -100,7 +100,7 @@ FEATURED = [
 
  # Facts checked 13 Dec 2026: CI run 49087378447 (#85) green; 139 tests (70 against real PostgreSQL 18 + Kafka 4.1 containers, 69 unit tests); 30 mutation checks.
  dict(n=15, badge='Integration testing', title='Integration Testing with Testcontainers (Kafka, GraphQL)', repo='integration-testing-testcontainers', wf='ci.yml', wfname='CI',
-      img='testcontainers', alt='Overview of the integration tests: what each test class proves and how events are handled', page='integration-testing-testcontainers',
+      img='testcontainers', alt='Overview of the integration tests: what each of the 20 test classes proves and how, 139 tests in total', page='integration-testing-testcontainers',
       report='docs/images/test-overview.png',
       fact='Every run starts real PostgreSQL and Kafka in Docker; the tests prove duplicate events are applied once and broken events reach the dead-letter topic without blocking the partition, with no sleeps anywhere.',
       text='An event-driven order service tested through its GraphQL API and Kafka topics: migrations on the real database, schema and validation errors, published events, idempotent consumption, retries and dead-letter handling, plus mutation checks of the tests themselves.',
