@@ -98,7 +98,7 @@ FEATURED = [
       text='OWASP ZAP baseline and full scans of a hardened and a vulnerable build on a private Docker network, a rules file with FAIL/WARN/IGNORE decisions, a verdict job in CI, and API tests for IDOR, mass assignment and brute force.',
       tags=['OWASP ZAP', 'DAST', 'OWASP Top 10', 'Docker', 'TypeScript', 'GitHub Actions']),
 
- # Facts checked 11 Dec 2026: CI run 48788101205 green; 132 tests (66 against real PostgreSQL 18 + Kafka 4.1 containers, 66 unit tests); 27 mutation checks.
+ # Facts checked 13 Dec 2026: CI run 49087378447 (#85) green; 139 tests (70 against real PostgreSQL 18 + Kafka 4.1 containers, 69 unit tests); 30 mutation checks.
  dict(n=15, badge='Integration testing', title='Integration Testing with Testcontainers (Kafka, GraphQL)', repo='integration-testing-testcontainers', wf='ci.yml', wfname='CI',
       img='testcontainers', alt='Overview of the integration tests: what each test class proves and how events are handled', page='integration-testing-testcontainers',
       report='docs/images/test-overview.png',
@@ -304,7 +304,7 @@ MORE = [
            'anything now asserts each row.',
       tags=['Java 17', 'Cucumber 8', 'Selenium 4', 'JUnit']),
  dict(title='Selenium Java Interview Lab', repo='selenium-java-framework', wf='tests.yml', report='docs/images/html-report.png',
-      text='148 runnable tests, one per Selenium, TestNG and framework-design topic, plus a PDF of 100+ interview questions.',
+      text='149 runnable tests, one per Selenium, TestNG and framework-design topic, plus a PDF of 100+ interview questions.',
       tags=['Java', 'Selenium', 'TestNG']),
  dict(title='Cucumber BDD Framework', repo='cucumber-java-framework', wf='tests.yml', report='docs/images/html-report.png',
       text='8 BDD scenarios with Cucumber, Selenium 4 and JUnit, and a custom self-contained HTML report.',
@@ -550,9 +550,9 @@ EVIDENCE_BY_REPO = {
         'label': 'Scheduled CI run #24 on main (5 Dec 2026)',
     },
     'integration-testing-testcontainers': {
-        'date': '2026-12-11',
-        'url': 'https://github.com/niranjankagri/integration-testing-testcontainers/actions/runs/48788101205',
-        'label': 'CI run #78 on main (11 Dec 2026)',
+        'date': '2026-12-13',
+        'url': 'https://github.com/niranjankagri/integration-testing-testcontainers/actions/runs/49087378447',
+        'label': 'CI run #85 on main (13 Dec 2026)',
     },
     'mobile-real-device-testing': {
         'date': '2026-12-08',
@@ -588,10 +588,10 @@ EVIDENCE_BY_REPO = {
         'result': 'Scheduled run #68 (7 Dec 2026): 5 scenarios passed in headless Chrome. Earlier manual evidence: the same scenarios passed on Chrome, Edge and Firefox.',
     },
     'selenium-java-framework': {
-        'date': '2026-12-08',
-        'url': 'https://github.com/niranjankagri/selenium-java-framework/actions/runs/47999776541',
-        'label': 'On-demand CI run #8 on main (8 Dec 2026)',
-        'result': 'A frozen interview lab with runnable Selenium, TestNG and framework-design examples plus a question guide. On-demand run #8 (8 Dec 2026): 44 tests passed, the 40 Java coding examples and 4 OrangeHRM smoke tests in headless Chrome; the full 148-test suite depends on public practice sites and runs locally.',
+        'date': '2026-12-13',
+        'url': 'https://github.com/niranjankagri/selenium-java-framework/actions/runs/49079599333',
+        'label': 'CI run #10 on main (13 Dec 2026)',
+        'result': 'A frozen interview lab with runnable Selenium, TestNG and framework-design examples plus a question guide. CI run #10 (13 Dec 2026): 45 tests passed, the 40 Java coding examples (41 tests) and 4 OrangeHRM smoke tests in headless Chrome; the full 149-test suite depends on public practice sites and runs locally.',
     },
     'cucumber-java-framework': {
         'date': '2026-12-08',
