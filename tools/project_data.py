@@ -49,7 +49,7 @@ FEATURED = [
       fact='81 unique Cypress test cases: 31 API, 33 UI and 17 component; CI runs the UI cases on Chrome, Firefox and Edge.',
       text='A React + Node task app kept in the repository, tested three ways: cy.request with zod contracts, page objects with cy.intercept and cy.clock for errors, slow answers and dates, and React components mounted alone.',
       tags=['Cypress 16', 'TypeScript', 'React', 'zod', 'GitHub Actions']),
- # Facts checked 14 Dec 2026: npm run contract + demo:breaking locally on a fresh broker; CI green (two consumers, provider, broker workflow); PR #20.
+ # Facts checked 14 Dec 2026: npm run contract + demo:breaking + demo:breaking:event locally on a fresh broker; CI green (two consumers, provider, broker workflow); PRs #20, #25.
  dict(n=9, badge='Contract testing', title='Pact Contract Testing', repo='pact-contract-testing', wf='contract.yml', wfname='Contract tests',
       img='pact', alt='Pact Broker matrix: the main version verified and deployed, a feature-branch version failed', page='pact-contract',
       report='docs/images/broker-matrix.png',
@@ -427,8 +427,8 @@ EVIDENCE_BY_REPO = {
     },
     'pact-contract-testing': {
         'date': '2026-12-14',
-        'url': 'https://github.com/niranjankagri/pact-contract-testing/actions/runs/49216430274',
-        'label': 'Contract workflow run #62 on main (14 Dec 2026)',
+        'url': 'https://github.com/niranjankagri/pact-contract-testing/actions/runs/49222476357',
+        'label': 'Contract workflow run #68 on main (14 Dec 2026)',
     },
     'jenkins-kubernetes-pipeline': {
         'date': '2026-12-08',
