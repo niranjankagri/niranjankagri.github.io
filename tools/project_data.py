@@ -49,11 +49,11 @@ FEATURED = [
       fact='81 unique Cypress test cases: 31 API, 33 UI and 17 component; CI runs the UI cases on Chrome, Firefox and Edge.',
       text='A React + Node task app kept in the repository, tested three ways: cy.request with zod contracts, page objects with cy.intercept and cy.clock for errors, slow answers and dates, and React components mounted alone.',
       tags=['Cypress 16', 'TypeScript', 'React', 'zod', 'GitHub Actions']),
- # Facts checked 16 Oct 2026: npm run contract + demo:breaking locally on a fresh broker; CI green (consumer, provider, broker workflow).
+ # Facts checked 14 Dec 2026: npm run contract + demo:breaking locally on a fresh broker; CI green (two consumers, provider, broker workflow); PR #20.
  dict(n=9, badge='Contract testing', title='Pact Contract Testing', repo='pact-contract-testing', wf='contract.yml', wfname='Contract tests',
       img='pact', alt='Pact Broker matrix: the main version verified and deployed, a feature-branch version failed', page='pact-contract',
       report='docs/images/broker-matrix.png',
-      fact='A TypeScript consumer and a Java Spring Boot provider, 6 interactions verified through a self-hosted Pact Broker; can-i-deploy blocks a breaking consumer change while the provider build stays green.',
+      fact='Two TypeScript consumers and a Java Spring Boot provider: 6 HTTP interactions and 2 event (message) contracts verified through a self-hosted Pact Broker; can-i-deploy blocks a breaking change.',
       text='Consumer-driven contracts with Pact V4: matchers and provider states with parameters on the consumer side, JUnit 5 verification of the real Spring Boot app with pending and WIP pacts, and publish, can-i-deploy and record-deployment in GitHub Actions.',
       tags=['Pact', 'TypeScript', 'Java 17', 'Spring Boot', 'Docker', 'GitHub Actions']),
  # Facts checked 16 Oct 2026: local Jenkins builds #2-#7 (first 2 min 13 s with cluster creation, then about 30 s); CI green on all 3 jobs.
@@ -426,9 +426,9 @@ EVIDENCE_BY_REPO = {
         'result_kind': 'Static report image and dated repository test inventory',
     },
     'pact-contract-testing': {
-        'date': '2026-12-08',
-        'url': 'https://github.com/niranjankagri/pact-contract-testing/actions/runs/47750731307',
-        'label': 'Contract workflow run #59 on main (7 Dec 2026)',
+        'date': '2026-12-14',
+        'url': 'https://github.com/niranjankagri/pact-contract-testing/actions/runs/49216430274',
+        'label': 'Contract workflow run #62 on main (14 Dec 2026)',
     },
     'jenkins-kubernetes-pipeline': {
         'date': '2026-12-08',
@@ -776,7 +776,7 @@ COMPARISON_DETAILS = {
     'python-pytest-framework': ('API, UI and hybrid API + UI tests', 'Chromium, Firefox and WebKit in CI', 'Typed API contracts, API login, per-test users'),
     'k6-performance-testing': ('HTTP smoke, load, stress, spike and soak tests', 'HTTP workload; no browser matrix', 'Endpoint SLO thresholds and open/closed workload models'),
     'cypress-typescript-framework': ('API, UI and component tests', 'Chrome, Firefox and Edge in CI', 'Network control, component mounting and zod contracts'),
-    'pact-contract-testing': ('Consumer/provider contract verification', 'No browser matrix; TypeScript consumer and Java provider', 'Pact V4 states, broker verification and can-i-deploy'),
+    'pact-contract-testing': ('Consumer/provider contract verification over HTTP and events', 'No browser matrix; two TypeScript consumers and a Java provider', 'Pact V4 states, message contracts, broker verification and can-i-deploy'),
     'jenkins-kubernetes-pipeline': ('Pipeline smoke and API tests', 'kind Kubernetes cluster', 'Jenkins configured as code, isolated namespace per build, quality gate'),
     'ai-assisted-test-automation': ('Test-generation and triage harness; generated Playwright tests', 'CI replays hand-written samples; no live model result claimed', 'Rules, compilation and repeated-run gate before human review'),
     'llm-feature-testing': ('LLM evaluation harness and deterministic safety checks', 'CI replays hand-written samples; no live model result claimed', 'Calibrated judge beside deterministic checks; sensitive areas have explicit gates'),
