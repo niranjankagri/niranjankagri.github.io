@@ -420,7 +420,7 @@ def exercise(
             live_dashboard = showcase.get_by_role("link", name="Open live dashboard")
             assert (
                 live_dashboard.get_attribute("href")
-                == "https://quality-intelligence-0ur1.onrender.com"
+                == "https://niranjankagri.github.io/automation-coverage-quality-intelligence"
             )
             assert "synthetic" in showcase.locator(".showcase-note").inner_text()
             assert showcase.locator("img").get_attribute("alt")

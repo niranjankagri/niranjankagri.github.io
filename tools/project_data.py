@@ -647,7 +647,8 @@ FEATURED_ORDER = (
 )
 FEATURED_IDS = set(FEATURED_ORDER)
 
-LIVE_DASHBOARD = 'https://quality-intelligence-0ur1.onrender.com'
+# Opens the live dashboard when its free server runs, and a saved copy of the report when it is down
+LIVE_DASHBOARD = 'https://niranjankagri.github.io/automation-coverage-quality-intelligence'
 # Headline figures of the live report, read from its API (/api/report/overview, /api/summary,
 # /api/readiness) on 1 Dec 2026. A dated snapshot: the live report changes every day.
 QI_REPORT_SNAPSHOT = {

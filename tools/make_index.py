@@ -211,7 +211,7 @@ def dashboard_walkthrough():
         <label>2. Test type<select name="kind"><option value="ui">UI</option><option value="api">API</option></select></label>
         <label>3. Browser<select name="browser"><option value="">All browsers</option></select></label></div>
         <p class="tour-status" role="status" aria-live="polite" data-tour-status>Open the live dashboard to explore collected execution evidence. Filters can return no results.</p>
-        <div class="btns"><a class="btn primary" data-tour-link href="https://quality-intelligence-0ur1.onrender.com/" target="_blank" rel="noopener">Open selected dashboard ↗</a><button class="btn" type="reset">Reset selection</button></div>
+        <div class="btns"><a class="btn primary" data-tour-link href="https://niranjankagri.github.io/automation-coverage-quality-intelligence/" target="_blank" rel="noopener">Open selected dashboard ↗</a><button class="btn" type="reset">Reset selection</button></div>
         <noscript><p>The guided selection needs JavaScript. Use the dashboard link above to choose filters directly.</p></noscript>
       </form>
     </section>'''

@@ -1324,7 +1324,7 @@ PAGES = {
          ['Input', 'JUnit XML from pytest, Robot Framework (--xunit), Maven Surefire/TestNG and Playwright Test; Cypress mochawesome reports; Allure results folders; requirements from CSV or TOML; gates in TOML'],
          ['Storage', 'SQLite (standard library) for execution history; all SQL in one module'],
          ['Front end', 'FastAPI JSON API with OpenAPI docs; a report-style front end (overview, test results, failures and stability, trends, coverage) as the home page and the original dashboard at /classic/; plain JavaScript modules, no build step, a strict Content-Security-Policy'],
-         ['Quality', '1,232 unit, integration and performance tests and 229 browser tests in Chromium, Firefox and WebKit, axe-core WCAG checks, ruff with docstring rules, mypy --strict, an architecture test for the layering rule'],
+         ['Quality', '1,255 unit, integration and performance tests and 237 browser tests in Chromium, Firefox and WebKit, axe-core WCAG checks, ruff with docstring rules, mypy --strict, an architecture test for the layering rule'],
          ['CI', 'GitHub Actions on pinned Ubuntu 26.04 and Windows 2025 images: checks, a wheel asset check, tests, the browser suites, sample quality gates, a self gate and a demonstration from a clean checkout; after every deployment an HTTP and browser smoke test of the live report']],
   architecture=fig('https://raw.githubusercontent.com/niranjankagri/automation-coverage-quality-intelligence/main/docs/images/data-flow.svg', 'Data flow of the platform',
                    'Result files and the requirement catalog are read into a typed model; traceability, history and gates compute everything; the command line and the dashboard only present it.'),
@@ -1336,7 +1336,8 @@ PAGES = {
              'Real CI result files as sample data (sanitised), so ingestion is proven on what frameworks really write',
              'Cypress and Allure adapters produce the same model as JUnit XML; one CI job that writes both Allure and JUnit is compared test by test',
              'A security review by probing with hostile files: eight findings fixed (e.g. a UTF-16 XML file bypassed the entity check), each now a test'],
-  features=['Imports 43 real result files from four producers; the counts match each file\'s own totals',
+  features=['A static copy of the report on GitHub Pages, rebuilt after every daily collection: the public link opens the live dashboard when its server answers, and otherwise the saved report, which says that the server is down and switches off what needs it',
+            'Imports 43 real result files from four producers; the counts match each file\'s own totals',
             'Requirement coverage, automation coverage and automated requirement coverage, with gaps and breakdowns by feature, criticality, test type and platform',
             'Execution history: stability classes with evidence, recurring failures, duration regressions, trends, run comparison',
             'Cypress (mochawesome JSON or HTML) and Allure results folders import into the same model: 8 real Cypress runs and 5 Allure runs, each Allure run matching the JUnit XML of the same job',
@@ -1588,8 +1589,8 @@ def render_case_study(project, legacy=None):
         case_specific = '<p>Two critical requirements without automation are shown in the synthetic demonstration catalog. This is a sample gate outcome, not a finding about a live product.</p>'
         result_notes = ('<p>Execution data is collected periodically from CI artifacts; the portfolio makes no streaming claim. '
             'The requirement catalog is synthetic, while the collected CI result files are real. Static dashboard images are identified in the Evidence explorer.</p>'
-            f'<p><a href="{e(project["live_demo"], quote=True)}" target="_blank" rel="noopener">Open the live Quality Intelligence report</a> '
-            f'or <a href="{e(project["live_demo"] + "/classic/", quote=True)}" target="_blank" rel="noopener">the original dashboard</a>.</p>')
+            f'<p><a href="{e(project["live_demo"], quote=True)}" target="_blank" rel="noopener">Open the live Quality Intelligence report</a>. '
+            'While its free server is down, the same address shows a saved copy of the report, updated every day.</p>')
     elif project['id'] in ('ai-assisted-test-automation', 'llm-feature-testing'):
         case_specific = '<p>CI replay cases include planted rule violations, data leaks and incorrect facts to exercise failure detection.</p>'
     elif project['id'] == 'cypress-typescript-framework':
@@ -1598,7 +1599,6 @@ def render_case_study(project, legacy=None):
             '(31 API, 33 UI and 17 component), plus 15 Node unit tests. Component and Node results are separate.</p>')
 
     live = (f'<a class="btn primary" href="{e(project["live_demo"], quote=True)}" target="_blank" rel="noopener">Open live report</a>'
-            f'<a class="btn" href="{e(project["live_demo"] + "/classic/", quote=True)}" target="_blank" rel="noopener">Classic dashboard</a>'
             if project['live_demo'] else '')
     workflow_section = ''
     if project['workflow_url']:
@@ -1609,7 +1609,7 @@ def render_case_study(project, legacy=None):
         workflow_section = '<p>Manual execution instructions are linked in the setup section.</p>'
     if project['id'] == 'automation-coverage-quality-intelligence':
         workflow_section = ('<p>Scheduled collection reads existing workflow artifacts. The visitor page does not poll repository APIs; '
-            'the Render service is periodically refreshed and retains its last collected snapshot. Each deployment is smoke-tested over HTTP and in a browser.</p>')
+            'the Render service is periodically refreshed and retains its last collected snapshot. After each collection a static copy of the report is published on GitHub Pages, so it stays readable while the free server is suspended. Each deployment is smoke-tested over HTTP and in a browser.</p>')
 
     scope_items = legacy.get('features')
     if scope_items:
