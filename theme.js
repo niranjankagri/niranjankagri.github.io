@@ -435,7 +435,7 @@
     browser.disabled = kind.value !== 'ui';
     var params = new URLSearchParams({repository: 'niranjankagri/' + repo.value, kind: kind.value});
     if (!browser.disabled && browser.value) params.set('browser', browser.value);
-    link.href = 'https://quality-intelligence-0ur1.onrender.com/#/results?' + params;
+    link.href = 'https://niranjankagri.github.io/automation-coverage-quality-intelligence/#/results?' + params;
     status.textContent = repo.selectedOptions[0].text + ' / ' + kind.selectedOptions[0].text +
       (browser.disabled ? ' / Browser does not apply' : ' / ' + browser.selectedOptions[0].text) +
       '. Open the dashboard to inspect available evidence; this scope may have no results.';

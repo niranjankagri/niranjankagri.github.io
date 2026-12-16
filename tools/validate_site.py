@@ -281,7 +281,7 @@ if not (home.index('class="hero"') < home.index('id="projects"') < home.index('i
     fail('Homepage sections must present featured projects before exploration paths.')
 if home.count('data-exploration-panel=') != len(EXPLORATION_FOCUSES) or ' data-exploration-panel="maintainable-automation" open' in home:
     fail('Problem-led paths must start collapsed and retain every configured question.')
-if 'quality-intelligence-0ur1.onrender.com' not in (ROOT / 'projects' / 'quality-intelligence.html').read_text(encoding='utf-8'):
+if 'niranjankagri.github.io/automation-coverage-quality-intelligence' not in (ROOT / 'projects' / 'quality-intelligence.html').read_text(encoding='utf-8'):
     fail('Quality Intelligence case study is missing the live dashboard link.')
 if home.count('data-role-panel=') != len(ROLE_VIEWS):
     fail('Homepage role explorer does not contain every configured role view.')
