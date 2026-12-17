@@ -291,7 +291,7 @@ FEATURED = [
 MORE = [
  # CI compiles main and test code only; the Google Calculator APK is not redistributed.
  # Facts checked 13 Oct 2026: Android suite 1/1 on an Android 15 emulator with Appium 3.8; iOS not run (needs a Mac).
- dict(title='Mobile Framework (2021, upgraded for Android + iOS)', repo='mobile-test-automation-framework', wf='build.yml', wfname='Compile only (JDK 17)',
+ dict(title='Mobile Framework (2021, upgraded for Android + iOS)', repo='mobile-test-automation-framework', wf='build.yml', wfname='Unit tests (JDK 17)',
       report='docs/images/report-dashboard.png',
       text='My 2021 Appium + TestNG framework, upgraded in 2026 to Appium 3, Java client 11 and Selenium 4 without changing its design: '
            'one set of tests for Android and iOS through a platform layer, capabilities per platform in properties files, '
@@ -588,10 +588,10 @@ EVIDENCE_BY_REPO = {
         'description': 'A quality engineering platform that collects daily CI results from 33 public repositories and 80 workflow jobs and presents them as a live report: overview, test results, failures and stability, trends, and coverage of a synthetic requirement catalog, with release gates and a readiness scorecard. The original dashboard remains available.',
     },
     'mobile-test-automation-framework': {
-        'date': '2026-12-08',
-        'url': 'https://github.com/niranjankagri/mobile-test-automation-framework/actions/runs/47750805750',
-        'label': 'Scheduled build #15 on main (7 Dec 2026)',
-        'result': 'Scheduled build #15 (7 Dec 2026) compiles the main and test code; CI does not run device tests. Earlier manual Android 15 emulator check: 1/1 passed. iOS has not been run.',
+        'date': '2026-12-17',
+        'url': 'https://github.com/niranjankagri/mobile-test-automation-framework/actions/runs/49976137417',
+        'label': 'Build #18 on main (17 Dec 2026)',
+        'result': 'Build #18 (17 Dec 2026) compiles the code and passes 12/12 unit checks; CI does not run device tests. Earlier manual Android 15 emulator check: 1/1 passed. iOS has not been run.',
     },
     'java-selenium-testng-pom-framework': {
         'date': '2026-12-08',
