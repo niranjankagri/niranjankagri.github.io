@@ -9,7 +9,7 @@ The site is static and hosted by GitHub Pages. It does not call GitHub APIs or t
 
 The current portfolio UI upgrade phase is closed at **v1.0.0** (26 October 2026). `VERSION` is the release source of truth; the homepage displays it and the staged `release.json` includes `version`, the exact deployed `build_id`, and `asset_version`. This first explicit version establishes a release baseline for the existing portfolio, not an initial claim that every project was built in this release. See [CHANGELOG.md](CHANGELOG.md).
 
-Final corrections cover accurate learning-lab workflow labels, historical Playwright evidence wording, and expandable filter help. The mobile learning lab has **compile-only CI**; its device result remains historical manual evidence. Selenium POM and Cucumber Demo have **automated headless Chrome CI**; their older multi-browser manual results retain their original scope and date.
+Final corrections cover accurate learning-lab workflow labels, historical Playwright evidence wording, and expandable filter help. The mobile learning lab has CI that **compiles and runs unit tests only**; its device result remains historical manual evidence. Selenium POM and Cucumber Demo have **automated headless Chrome CI**; their older multi-browser manual results retain their original scope and date.
 
 ## Coming next
 
