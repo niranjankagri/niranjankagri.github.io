@@ -708,7 +708,8 @@ def exercise(
             back_link.click()
             page.wait_for_url("**/projects.html*")
             assert page.locator("#project-search").input_value() == "Playwright"
-            assert page.evaluate("window.scrollY") >= 500
+            # projects.js restores the position one frame after pageshow: wait for it
+            page.wait_for_function("window.scrollY >= 500")
 
             page.goto(base_url + "/projects/enterprise.html")
             for anchor in ("contribution", "features", "defects"):
