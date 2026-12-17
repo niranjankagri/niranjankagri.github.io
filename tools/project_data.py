@@ -283,9 +283,9 @@ FEATURED = [
  dict(n=34, badge='Supply-chain security', title='Software Supply-Chain Security Testing', repo='software-supply-chain-security-testing', wf='ci.yml', wfname='CI',
       img='supply-chain-security', alt='CI job summary: the vulnerable image is blocked for three CVEs in Werkzeug and gunicorn; the release image passes', page='software-supply-chain-security-testing',
       report='docs/images/ci-gate-summary.png',
-      fact='The gate blocks a deliberately vulnerable image for exactly its three planted CVEs and passes the fixed one; the published image verifies as SLSA provenance, and a tampered file, another workflow, another repository and another commit are all refused.',
-      text='A container release pipeline tested end to end: Syft SBOMs in CycloneDX and SPDX checked against the official schemas and the hash-pinned requirements, Trivy and Grype behind a policy file with expiring waivers, and GitHub artifact attestations for build provenance and the SBOM, verified by a separate read-only job with five negative cases.',
-      tags=['SBOM', 'CycloneDX', 'SPDX', 'Trivy', 'Grype', 'SLSA', 'Sigstore', 'GitHub Actions']),
+      fact='The gate blocks a deliberately vulnerable image for exactly its three planted CVEs and passes the fixed one; the published image verifies as SLSA provenance, and a Kubernetes cluster runs only that image: unsigned ones, and ones signed by another repository, workflow or branch, are refused.',
+      text='A container release pipeline tested end to end: Syft SBOMs in CycloneDX and SPDX checked against the official schemas and the hash-pinned requirements, Trivy and Grype behind a policy file with expiring waivers, and GitHub artifact attestations for build provenance and the SBOM, verified by a separate read-only job and by a Kyverno admission policy in a kind cluster.',
+      tags=['SBOM', 'CycloneDX', 'SPDX', 'Trivy', 'Grype', 'SLSA', 'Sigstore', 'Kyverno', 'Kubernetes', 'GitHub Actions']),
 ]
 
 MORE = [
@@ -531,10 +531,10 @@ EVIDENCE_BY_REPO = {
         'result': 'On 10 Dec 2026 both required jobs passed on main: 15 service and resilience tests, and 7 chaos scenarios with all 75 checks held, including no double charge when payment answers were lost.',
     },
     'software-supply-chain-security-testing': {
-        'date': '2026-12-14',
-        'url': 'https://github.com/niranjankagri/software-supply-chain-security-testing/actions/runs/49260958626',
-        'label': 'Release run on main',
-        'result': 'On 14 Dec 2026 the release on main passed its gate, was pushed and attested, and the consumer job verified it: 10 of 10 checks as expected, 5 verified and 5 refused, including a one-bit change to the evidence archive.',
+        'date': '2026-12-17',
+        'url': 'https://github.com/niranjankagri/software-supply-chain-security-testing/actions/runs/49988778533',
+        'label': 'Cluster run on main',
+        'result': 'On 17 Dec 2026 the cluster tests on main passed 17 of 17: the attested release ran, and unsigned or wrongly signed images were refused for the expected reason. The release run of the same commit verified its image with 10 of 10 checks as expected.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-09',
@@ -811,7 +811,7 @@ COMPARISON_DETAILS = {
     'ai-application-quality-testing': ('Retrieval benchmarks, indirect-injection defences, deterministic and local-model evals and a red team', 'Offline on every push; real local models weekly through Ollama', 'Deterministic assertions first, a local rubric grader, every red-team fail graded twice'),
     'rag-agent-evals': ('RAG, robustness, security and agent evals; guardrail tests; unit tests of every grader', 'Offline; no model and no browser', 'Versioned case files, graders independent of how an answer was made, strict expected failures, gate as configuration'),
     'java-version-features': ('One test per Java feature, 8 to 27, plus runtime defaults read from the JVM', 'Temurin JDK 8, 11, 17, 21, 25 and 27 through Maven toolchains', 'A tagged test per feature, a JUnit extension logging each run with its JDK, a generated HTML report'),
-    'software-supply-chain-security-testing': ('SBOM checks, a two-scanner vulnerability gate, image hardening checks and verification of signed build provenance', 'Docker images built in GitHub Actions, scanners as pinned containers, GHCR', 'Adapters per tool, policy as data with expiring waivers, recorded real output as fixtures, one claim per negative case'),
+    'software-supply-chain-security-testing': ('SBOM checks, a two-scanner vulnerability gate, image hardening checks, verification of signed build provenance, and admission control in a cluster', 'Docker images built in GitHub Actions, scanners as pinned containers, GHCR, a kind cluster with Kyverno', 'Adapters per tool, policy as data with expiring waivers, recorded real output as fixtures, one claim per negative case'),
     'chaos-resilience-testing': ('Behaviour of a checkout service while its payment provider, inventory service or database is slow or gone', 'Spring Boot 4 on Java 25, PostgreSQL and Toxiproxy in Testcontainers, fakes in the test JVM', 'Bounded fault scenarios under steady load, hypotheses plus six data invariants, an HTML report per run'),
     'pit-mutation-testing': ('Unit tests measured by mutation testing', 'JVM unit tests; no browser matrix', 'Two suites with equal line coverage, boundary tables, exact assertions, 100% mutation gate'),
     'quicktheories-property-based-testing': ('Property-based and stateful unit tests', 'JVM unit tests; no browser matrix', 'Generated inputs, shrinking, oracles, round trips and a model check'),
@@ -849,7 +849,7 @@ COMPARISON_LIMITATIONS = {
     'ai-application-quality-testing': 'Three knowledge-base articles and 48 labelled queries are a small lab; hybrid retrieval still misses most reworded questions (holdout Recall@1 0.361); the weekly 3b model on a CPU runner is an indication, not a measurement.',
     'rag-agent-evals': 'There is no language model, and the RAG cases were written from the documents the retriever was tuned on, so 100 % says it works on what it was built for, not that it generalises.',
     'java-version-features': 'A showcase, not a migration of a real code base; releases 12, 13, 18, 19 and 20 have no feature of their own in it yet, and the HTTP/3 test builds a client without a QUIC server.',
-    'software-supply-chain-security-testing': 'SLSA Build L2, not L3; verification runs in CI, with no admission control in a cluster; no VEX, and builds are not reproducible byte for byte.',
+    'software-supply-chain-security-testing': 'SLSA Build L2, not L3; the cluster policy can be switched off by whoever may scale Kyverno to zero; no VEX, and builds are not reproducible byte for byte.',
     'chaos-resilience-testing': 'The dependencies are fakes in the test JVM, not real provider sandboxes; faults are injected in CI, not in production, and the load is 20 to 30 orders a second.',
     'pit-mutation-testing': 'A small pricing module written for the project; mutation scores of real code bases are lower and take longer to compute.',
     'quicktheories-property-based-testing': 'QuickTheories 0.26 is no longer maintained, and shrinking with mixed generators depends on the JDK (documented in the repository).',
