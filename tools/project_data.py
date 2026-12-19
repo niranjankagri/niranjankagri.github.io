@@ -155,12 +155,12 @@ FEATURED = [
       text='PIT mutates a small pricing module and checks which test suite notices; the strong suite shows the habits that kill mutants: both sides of every boundary, exact values, side effects. CI fails if one mutant survives.',
       tags=['Java 21', 'PIT', 'JUnit 6', 'JaCoCo', 'Maven']),
 
- # Facts checked 16 Nov 2026 against main 04b35cc (scheduled CI run 43552247643 green, 14 Nov): 27 tests, 0 failures,
+ # Facts checked 19 Dec 2026 against main 5b1739a (CI run 50446770855 green): 28 tests, 0 failures,
  # 1,000 inputs per property (20,000 in the weekly run); shrunk examples with seed 20261111 from the README.
  dict(n=21, badge='Property-based', title='Property-Based Testing with QuickTheories', repo='quicktheories-property-based-testing', wf='ci.yml', wfname='CI',
       img='quicktheories', alt='Table of buggy first drafts and the smallest failing input QuickTheories shrank each one to', page='quicktheories-property-based',
       report='README.md',
-      fact='27 tests state rules that must hold for every input and check each on 1,000 generated inputs. Four buggy first drafts were each shrunk to the smallest failing example, such as 1 cent split between 2 people.',
+      fact='28 tests state rules that must hold for every input and check each on 1,000 generated inputs. Four buggy first drafts were each shrunk to the smallest failing example, such as 1 cent split between 2 people.',
       text='Bill splitting, a booking calendar, a run-length codec and a stock ledger, checked with generated inputs, round trips, a simple oracle and a stateful model check, with steered generators and documented shrinking limits.',
       tags=['Java 21', 'QuickTheories', 'TestNG', 'Property-based testing', 'Maven']),
 
@@ -542,9 +542,9 @@ EVIDENCE_BY_REPO = {
         'label': 'Scheduled CI run #9 on main (5 Dec 2026)',
     },
     'quicktheories-property-based-testing': {
-        'date': '2026-12-09',
-        'url': 'https://github.com/niranjankagri/quicktheories-property-based-testing/actions/runs/47480173158',
-        'label': 'Scheduled CI run #9 on main (5 Dec 2026)',
+        'date': '2026-12-19',
+        'url': 'https://github.com/niranjankagri/quicktheories-property-based-testing/actions/runs/50446770855',
+        'label': 'CI run #13 on main (19 Dec 2026)',
     },
     'gatling-performance-testing': {
         'date': '2026-12-09',
