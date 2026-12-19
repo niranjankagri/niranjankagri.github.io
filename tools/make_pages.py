@@ -802,7 +802,7 @@ PAGES = {
   purpose='<p>Example-based tests only check the cases someone thought of. Property-based tests generate the inputs, so they find the case nobody wrote down, and shrinking turns a long random failure into a regression example a person would write. '
           'This complements the PIT project: PIT changes the code, property-based testing changes the inputs.</p>',
   stack=[['Code', 'Java 21: a bill splitter, a booking calendar, a run-length codec and a stock ledger'],
-         ['Tests', 'QuickTheories 0.26 with TestNG 7.12 and AssertJ: 27 tests, 1,000 inputs per property'],
+         ['Tests', 'QuickTheories 0.26 with TestNG 7.12 and AssertJ: 28 tests, 1,000 inputs per property'],
          ['Generators', 'Test data objects that steer the random inputs towards edges, overlaps and look-alike encodings'],
          ['CI', 'GitHub Actions: 1,000 inputs per push; the weekly run checks 20,000 per property; the shrinking table goes into the job summary']],
   architecture='<pre><code>generator ──► 1,000 inputs ──► property (a rule for every input)\n                                 └ fails ──► shrink to the smallest failing input ──► print it with the seed</code></pre>',
@@ -816,7 +816,7 @@ PAGES = {
             'Generators with edge values mixed in, such as amounts of 0, 1, 99 and 100 cents',
             'A failure is reproducible with its seed',
             'Documented limits of the unmaintained library, measured on two JDKs'],
-  run='<pre><code>mvnw.cmd test                          :: 27 tests, 1,000 inputs per property\nmvnw.cmd test -Dqt.examples=20000      :: deeper, like the weekly CI run</code></pre>',
+  run='<pre><code>mvnw.cmd test                          :: 28 tests, 1,000 inputs per property\nmvnw.cmd test -Dqt.examples=20000      :: deeper, like the weekly CI run</code></pre>',
   results='<p>Real run with seed 20261111: the bill splitter that dropped the remainder failed after 2 examples and shrank to <code>{1 cents, 2}</code>; '
           'the codec without a separator to <code>1</code>; the calendar with <code>&lt;</code> instead of <code>&lt;=</code> to <code>[09:00-09:01, 09:01-09:02]</code>; '
           'the ledger to <code>[Release[quantity=1]]</code>. The full table is in the <a href="https://github.com/niranjankagri/quicktheories-property-based-testing#shrinking-from-a-random-failure-to-the-smallest-example">README</a> and in each CI job summary.</p>',
