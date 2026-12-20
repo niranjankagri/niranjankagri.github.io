@@ -295,7 +295,7 @@ FEATURED = [
  dict(n=35, badge='Observability', title='Testing Telemetry with OpenTelemetry', repo='opentelemetry-observability-testing', wf='ci.yml', wfname='CI',
       img='opentelemetry-observability', alt='Jaeger trace of a payment timeout: the checkout spans end with errors after one second, the payment spans run on for three seconds', page='opentelemetry-observability-testing',
       report='docs/images/jaeger-timeout-trace.png',
-      fact='Eight variants of the same services, each with one telemetry defect, still answer every customer correctly. The gate blocks all eight, each for exactly its own reason, and passes the healthy one.',
+      fact='Nine variants of the same services, each with one telemetry defect, still answer every customer correctly. The gate blocks all nine, each for exactly its own reason, and passes the healthy one.',
       text='Checks whether a service could be debugged when it fails: five user journeys run against two instrumented services and a real OpenTelemetry Collector, and a contract lists the spans, metrics and correlated logs each one must produce. Missing signals, lost trace context, unmarked errors, high-cardinality metrics and personal data fail the pipeline.',
       tags=['OpenTelemetry', 'Distributed tracing', 'Jaeger', 'Prometheus', 'Loki', 'Python', 'pytest', 'Docker Compose', 'GitHub Actions']),
 ]
@@ -551,9 +551,9 @@ EVIDENCE_BY_REPO = {
     },
     'opentelemetry-observability-testing': {
         'date': '2026-12-20',
-        'url': 'https://github.com/niranjankagri/opentelemetry-observability-testing/actions/runs/50619632380',
+        'url': 'https://github.com/niranjankagri/opentelemetry-observability-testing/actions/runs/50624491993',
         'label': 'CI run on main',
-        'result': 'On 20 Dec 2026 both jobs passed on main: 117 unit tests, the healthy services with 21 spans, 9 correlated logs and no violation, eight variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, their delivery to the right receiver, and all six dashboard panels with the true numbers.',
+        'result': 'On 20 Dec 2026 both jobs passed on main: 123 unit tests, the healthy services with 23 spans, 10 correlated logs and no violation, nine variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, their delivery to the right receiver, and all six dashboard panels with the true numbers.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-09',
@@ -871,7 +871,7 @@ COMPARISON_LIMITATIONS = {
     'rag-agent-evals': 'There is no language model, and the RAG cases were written from the documents the retriever was tuned on, so 100 % says it works on what it was built for, not that it generalises.',
     'java-version-features': 'A showcase, not a migration of a real code base; releases 12, 13, 18, 19 and 20 have no feature of their own in it yet, and the HTTP/3 test builds a client without a QUIC server.',
     'software-supply-chain-security-testing': 'SLSA Build L2, not L3; platform admins can still switch the cluster policy off; VEX covers whole packages, not single CVEs; the rebuild matches on linux/amd64 with Docker only.',
-    'opentelemetry-observability-testing': 'Two small stand-in services with every trace sampled; the detectors know fixed forms such as card numbers, IBANs and API keys, not names or postal addresses; the pager and the ticket system are stand-ins.',
+    'opentelemetry-observability-testing': 'Three small stand-in services with every trace sampled; the detectors know fixed forms such as card numbers, IBANs and API keys, not names or postal addresses; the pager and the ticket system are stand-ins.',
     'chaos-resilience-testing': 'The dependencies are fakes in the test JVM, not real provider sandboxes; faults are injected in CI, not in production, and the load is 20 to 30 orders a second.',
     'pit-mutation-testing': 'A small pricing module written for the project; mutation scores of real code bases are lower and take longer to compute.',
     'quicktheories-property-based-testing': 'QuickTheories 0.26 is no longer maintained, and shrinking with mixed generators depends on the JDK (documented in the repository).',
