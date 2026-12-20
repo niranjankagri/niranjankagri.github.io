@@ -1302,12 +1302,12 @@ PAGES = {
   summary='Functional tests say that a feature works. This project tests whether anyone could find out why it failed: user journeys run against two instrumented services, and the pipeline fails when their traces, metrics or logs are missing, not linked, or contain personal data.',
   purpose='<p>Broken telemetry is invisible until an incident. A lost trace context or an uncounted error changes nothing for the customer, so every functional test stays green.</p>'
           '<p>So the telemetry is the thing under test. A contract lists, for each journey, the spans with their parents and status, the metrics that must grow by one, and the log records with the span they belong to. The gate compares it with what a real OpenTelemetry Collector received.</p>'
-          '<p>A gate that never blocked anything proves little. Six variants of the services have one telemetry defect each, and each must be blocked for exactly its own reason.</p>',
+          '<p>A gate that never blocked anything proves little. Seven variants of the services have one telemetry defect each, and each must be blocked for exactly its own reason.</p>',
   stack=[['Services', 'Checkout and payments: Flask and Gunicorn, OpenTelemetry Python SDK 1.46, OTLP over HTTP'],
          ['Collection', 'OpenTelemetry Collector 0.167 writing the received OTLP data to one file'],
          ['Backends', 'Jaeger 2.23, Prometheus 3.17 and Loki 3.7, queried for the same journeys; Grafana 13.3 with the dashboard from the repository'],
          ['Gate', 'Python 3.13, standard library only: OTLP reader, TOML contract, seven checks, Markdown report'],
-         ['Tests and CI', 'pytest: 84 unit tests and 26 tests on the captured runs; GitHub Actions on every push and pull request, and weekly']],
+         ['Tests and CI', 'pytest: 87 unit tests and 28 tests on the captured runs; GitHub Actions on every push and pull request, and weekly']],
   architecture='<pre><code>journeys ─► checkout ─► payments            contract (TOML)\n               │            │                      │\n               └─── OTLP ───┘                      ▼\n                      ▼                          gate ─► pass, or blocked with reasons\n                  Collector ─► telemetry.jsonl ────┘\n                      └─► Jaeger, Prometheus, Loki</code></pre>',
   decisions=['The gate reads the Collector\'s output, not a backend, so replacing Jaeger or Loki changes no rule',
              'The services are stopped before the data is read: they flush on shutdown, so nothing depends on a guessed waiting time',
@@ -1322,12 +1322,13 @@ PAGES = {
             'Sensitive data in any signal: forbidden names, card numbers with a valid check digit, email addresses, bearer tokens',
             'Alert rules on real journeys: quiet in normal traffic, firing on a timeout and an outage, plus a rule that notices uncounted orders',
             'Dashboard panels read through Grafana and compared with what really happened, including customers charged without an order',
+            'Strict journeys: the busiest one also refuses spans that the contract does not name, such as a forgotten debug span',
             'Failure journeys: a payment timeout, an outage, a declined card that must not count as a server error, and a rejected order'],
   run='<pre><code>pip install -e ".[dev]" -r services/requirements.txt\npytest -m "not stack"                  # unit tests\npython scripts/run_stack.py --all      # healthy and broken services (Docker)\ntelemetrycheck reports/healthy         # passes\ntelemetrycheck reports/leaked-data     # blocked, with the reasons\npython scripts/run_alerts.py           # alerts and dashboard\npytest tests/stack</code></pre>',
   results=fig('https://raw.githubusercontent.com/niranjankagri/opentelemetry-observability-testing/main/docs/images/jaeger-timeout-trace.png',
               'Jaeger trace of a payment timeout: three checkout spans end with errors after one second, two payment spans continue for three seconds without an error',
               'The payment timeout journey in Jaeger.') +
-          '<p>20 Dec 2026, CI on main: the healthy services passed with 21 spans, 29 metric series and 9 log records. All six broken variants were blocked, each for exactly the expected rules, while all five journeys still got the right HTTP status in every variant.</p>'
+          '<p>20 Dec 2026, CI on main: the healthy services passed with 21 spans, 29 metric series and 9 log records. All seven broken variants were blocked, each for exactly the expected rules, while all five journeys still got the right HTTP status in every variant.</p>'
           '<p>The timeout journey shows why this matters. The checkout answers with an error after one second, but the payments service authorizes the card two seconds later. The customer may pay for a failed order, and only the trace connects the two.</p>'
           '<p>The alert run found a quieter trap. In one variant every count is correct and the contract is met, yet the first timeout and the outage raise no alert: a counter that first appears with the value 1 shows no increase. The checkout therefore reports every outcome as 0 when it starts.</p>'
           '<p>The dashboard test then found a mistake in the project itself. The duration metric is in seconds, but its histogram used default limits made for milliseconds, so the 95th percentile showed 4.75 seconds for every mix of orders while the contract and the alerts were green. The limits are fixed, and the mistake stays as a broken variant.</p>',
@@ -1336,7 +1337,7 @@ PAGES = {
           'Every trace is sampled; with sampling in production a single missing trace is normal',
           'The detectors know card numbers, email addresses and bearer tokens, not names or free text',
           'The way from a firing alert to a person is not tested, and the dashboard test checks numbers, not layout'],
-  next=['A strict mode that reports unexpected spans', 'A messaging step, so a trace has to cross a queue'],
+  next=['More detectors for sensitive data', 'A messaging step, so a trace has to cross a queue'],
  ),
  'mobile-real-device-testing': dict(
   repo='mobile-real-device-testing', workflow='ci.yml', report='docs/images/real-device-results.png',
