@@ -1307,7 +1307,7 @@ PAGES = {
          ['Collection', 'OpenTelemetry Collector 0.167 writing the received OTLP data to one file'],
          ['Backends', 'Jaeger 2.23, Prometheus 3.17 and Loki 3.7, queried for the same journeys; Alertmanager 0.35 and Grafana 13.3 with the configuration from the repository'],
          ['Gate', 'Python 3.13, standard library only: OTLP reader, TOML contract, seven checks, Markdown report'],
-         ['Tests and CI', 'pytest: 136 unit tests and 44 tests on the captured runs; GitHub Actions on every push and pull request, and weekly']],
+         ['Tests and CI', 'pytest: 148 unit tests and 46 tests on the captured runs; GitHub Actions on every push and pull request, and weekly']],
   architecture='<pre><code>journeys ─► checkout ─► payments            contract (TOML)\n               │ └─ queue ─► shipping              │\n               └─── OTLP ───────┘                  ▼\n                      ▼                          gate ─► pass, or blocked with reasons\n                  Collector ─► telemetry.jsonl ────┘\n                      └─► Jaeger, Prometheus, Loki</code></pre>',
   decisions=['The gate reads the Collector\'s output, not a backend, so replacing Jaeger or Loki changes no rule',
              'The services are stopped before the data is read: they flush on shutdown, so nothing depends on a guessed waiting time',
@@ -1327,13 +1327,14 @@ PAGES = {
             'A message queue: the trace must continue in the shipping service, also after a wait; a stopped service raises an alert, and its end is reported too',
             'A queue outage: an outbox keeps the paid order over a restart of the checkout, and a message that comes twice ships the order once',
             'A crash during the payment: the checkout is killed, finds the open order after the restart, asks for the result instead of charging again, and ships it once',
+            'A payment that ends after the timeout: the checkout cancels it until payments confirms, and many cancellations lead to one refund',
             'Failure journeys: a payment timeout, an outage, a declined card that must not count as a server error, and a rejected order'],
   run='<pre><code>pip install -e ".[dev]" -r services/requirements.txt\npytest -m "not stack"                  # unit tests\npython scripts/run_stack.py --all      # healthy and broken services (Docker)\ntelemetrycheck reports/healthy         # passes\ntelemetrycheck reports/leaked-data     # blocked, with the reasons\npython scripts/run_alerts.py           # alerts and dashboard\npytest tests/stack</code></pre>',
   results=fig('https://raw.githubusercontent.com/niranjankagri/opentelemetry-observability-testing/main/docs/images/jaeger-timeout-trace.png',
               'Jaeger trace of a payment timeout: three checkout spans end with errors after one second, two payment spans continue for three seconds without an error',
               'The payment timeout journey in Jaeger.') +
-          '<p>20 Dec 2026, CI on main: the healthy services passed with 23 spans, 31 metric series and 10 log records. All nine broken variants were blocked, each for exactly the expected rules, while all five journeys still got the right HTTP status in every variant.</p>'
-          '<p>The timeout journey shows why this matters. The checkout answers with an error after one second, but the payments service authorizes the card two seconds later. The customer may pay for a failed order, and only the trace connects the two.</p>'
+          '<p>20 Dec 2026, CI on main: the healthy services passed with 26 spans, 36 metric series and 12 log records. All nine broken variants were blocked, each for exactly the expected rules, while all five journeys still got the right HTTP status in every variant.</p>'
+          '<p>The timeout journey shows why this matters. The checkout answers with an error after one second, but the payments service authorizes the card two seconds later. The customer would pay for a failed order, and only the trace connects the two. So the checkout cancels the payment, and the contract checks the refund.</p>'
           '<p>The alert run found a quieter trap. In one variant every count is correct and the contract is met, yet the first timeout and the outage raise no alert: a counter that first appears with the value 1 shows no increase. The checkout therefore reports every outcome as 0 when it starts.</p>'
           '<p>The dashboard test then found a mistake in the project itself. The duration metric is in seconds, but its histogram used default limits made for milliseconds, so the 95th percentile showed 4.75 seconds for every mix of orders while the contract and the alerts were green. The limits are fixed, and the mistake stays as a broken variant.</p>',
   ci='<p>Two jobs on every push and pull request, and weekly: lint, types and unit tests, then the journeys against the healthy services and all broken variants, and the same journeys against the alert rules, their delivery and the dashboard. The gate reports go into the run summary; the captured telemetry is kept as an artifact.</p>',
@@ -1341,7 +1342,7 @@ PAGES = {
           'Every trace is sampled; with sampling in production a single missing trace is normal',
           'The detectors know fixed forms such as card numbers, IBANs and API keys, not names, postal addresses or free text',
           'The pager and the ticket system are stand-ins, and the dashboard test checks numbers, not layout'],
-  next=['An automatic refund when the card was charged but the order timed out'],
+  next=['An email to the customer whose order was finished after a crash'],
  ),
  'mobile-real-device-testing': dict(
   repo='mobile-real-device-testing', workflow='ci.yml', report='docs/images/real-device-results.png',
