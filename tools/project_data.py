@@ -551,9 +551,9 @@ EVIDENCE_BY_REPO = {
     },
     'opentelemetry-observability-testing': {
         'date': '2026-12-20',
-        'url': 'https://github.com/niranjankagri/opentelemetry-observability-testing/actions/runs/50640174978',
+        'url': 'https://github.com/niranjankagri/opentelemetry-observability-testing/actions/runs/50642595458',
         'label': 'CI run on main',
-        'result': 'On 20 Dec 2026 both jobs passed on main: 148 unit tests, the healthy services with 26 spans, 12 correlated logs and no violation, nine variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, their delivery to the right receiver, and all six dashboard panels with the true numbers.',
+        'result': 'On 20 Dec 2026 both jobs passed on main: 152 unit tests, the healthy services with 26 spans, 12 correlated logs and no violation, nine variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, their delivery to the right receiver, and all six dashboard panels with the true numbers.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-09',
