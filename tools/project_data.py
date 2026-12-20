@@ -295,7 +295,7 @@ FEATURED = [
  dict(n=35, badge='Observability', title='Testing Telemetry with OpenTelemetry', repo='opentelemetry-observability-testing', wf='ci.yml', wfname='CI',
       img='opentelemetry-observability', alt='Jaeger trace of a payment timeout: the checkout spans end with errors after one second, the payment spans run on for three seconds', page='opentelemetry-observability-testing',
       report='docs/images/jaeger-timeout-trace.png',
-      fact='Six variants of the same services, each with one telemetry defect, still answer every customer correctly. The gate blocks all six, each for exactly its own reason, and passes the healthy one.',
+      fact='Seven variants of the same services, each with one telemetry defect, still answer every customer correctly. The gate blocks all seven, each for exactly its own reason, and passes the healthy one.',
       text='Checks whether a service could be debugged when it fails: five user journeys run against two instrumented services and a real OpenTelemetry Collector, and a contract lists the spans, metrics and correlated logs each one must produce. Missing signals, lost trace context, unmarked errors, high-cardinality metrics and personal data fail the pipeline.',
       tags=['OpenTelemetry', 'Distributed tracing', 'Jaeger', 'Prometheus', 'Loki', 'Python', 'pytest', 'Docker Compose', 'GitHub Actions']),
 ]
@@ -551,9 +551,9 @@ EVIDENCE_BY_REPO = {
     },
     'opentelemetry-observability-testing': {
         'date': '2026-12-20',
-        'url': 'https://github.com/niranjankagri/opentelemetry-observability-testing/actions/runs/50603035307',
+        'url': 'https://github.com/niranjankagri/opentelemetry-observability-testing/actions/runs/50605276150',
         'label': 'CI run on main',
-        'result': 'On 20 Dec 2026 both jobs passed on main: 84 unit tests, the healthy services with 21 spans, 9 correlated logs and no violation, six variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, and all six dashboard panels with the true numbers.',
+        'result': 'On 20 Dec 2026 both jobs passed on main: 87 unit tests, the healthy services with 21 spans, 9 correlated logs and no violation, seven variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, and all six dashboard panels with the true numbers.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-09',
