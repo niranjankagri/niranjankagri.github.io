@@ -1302,12 +1302,12 @@ PAGES = {
   summary='Functional tests say that a feature works. This project tests whether anyone could find out why it failed: user journeys run against two instrumented services, and the pipeline fails when their traces, metrics or logs are missing, not linked, or contain personal data.',
   purpose='<p>Broken telemetry is invisible until an incident. A lost trace context or an uncounted error changes nothing for the customer, so every functional test stays green.</p>'
           '<p>So the telemetry is the thing under test. A contract lists, for each journey, the spans with their parents and status, the metrics that must grow by one, and the log records with the span they belong to. The gate compares it with what a real OpenTelemetry Collector received.</p>'
-          '<p>A gate that never blocked anything proves little. Seven variants of the services have one telemetry defect each, and each must be blocked for exactly its own reason.</p>',
+          '<p>A gate that never blocked anything proves little. Eight variants of the services have one telemetry defect each, and each must be blocked for exactly its own reason.</p>',
   stack=[['Services', 'Checkout and payments: Flask and Gunicorn, OpenTelemetry Python SDK 1.46, OTLP over HTTP'],
          ['Collection', 'OpenTelemetry Collector 0.167 writing the received OTLP data to one file'],
          ['Backends', 'Jaeger 2.23, Prometheus 3.17 and Loki 3.7, queried for the same journeys; Grafana 13.3 with the dashboard from the repository'],
          ['Gate', 'Python 3.13, standard library only: OTLP reader, TOML contract, seven checks, Markdown report'],
-         ['Tests and CI', 'pytest: 87 unit tests and 28 tests on the captured runs; GitHub Actions on every push and pull request, and weekly']],
+         ['Tests and CI', 'pytest: 117 unit tests and 30 tests on the captured runs; GitHub Actions on every push and pull request, and weekly']],
   architecture='<pre><code>journeys ─► checkout ─► payments            contract (TOML)\n               │            │                      │\n               └─── OTLP ───┘                      ▼\n                      ▼                          gate ─► pass, or blocked with reasons\n                  Collector ─► telemetry.jsonl ────┘\n                      └─► Jaeger, Prometheus, Loki</code></pre>',
   decisions=['The gate reads the Collector\'s output, not a backend, so replacing Jaeger or Loki changes no rule',
              'The services are stopped before the data is read: they flush on shutdown, so nothing depends on a guessed waiting time',
@@ -1319,7 +1319,7 @@ PAGES = {
   features=['Span checks: existence, parent, kind, status and attributes, plus traces that no journey started',
             'Log correlation: each record must carry the trace id and the id of the span it was written in',
             'Metric checks: exact totals, unit, and no undeclared attribute that would create a time series per order',
-            'Sensitive data in any signal: forbidden names, card numbers with a valid check digit, email addresses, bearer tokens',
+            'Sensitive data in any signal: forbidden names, card numbers and IBANs with valid check digits, phone numbers, email addresses, JWTs, bearer tokens and API keys',
             'Alert rules on real journeys: quiet in normal traffic, firing on a timeout and an outage, plus a rule that notices uncounted orders',
             'Dashboard panels read through Grafana and compared with what really happened, including customers charged without an order',
             'Strict journeys: the busiest one also refuses spans that the contract does not name, such as a forgotten debug span',
@@ -1328,16 +1328,16 @@ PAGES = {
   results=fig('https://raw.githubusercontent.com/niranjankagri/opentelemetry-observability-testing/main/docs/images/jaeger-timeout-trace.png',
               'Jaeger trace of a payment timeout: three checkout spans end with errors after one second, two payment spans continue for three seconds without an error',
               'The payment timeout journey in Jaeger.') +
-          '<p>20 Dec 2026, CI on main: the healthy services passed with 21 spans, 29 metric series and 9 log records. All seven broken variants were blocked, each for exactly the expected rules, while all five journeys still got the right HTTP status in every variant.</p>'
+          '<p>20 Dec 2026, CI on main: the healthy services passed with 21 spans, 29 metric series and 9 log records. All eight broken variants were blocked, each for exactly the expected rules, while all five journeys still got the right HTTP status in every variant.</p>'
           '<p>The timeout journey shows why this matters. The checkout answers with an error after one second, but the payments service authorizes the card two seconds later. The customer may pay for a failed order, and only the trace connects the two.</p>'
           '<p>The alert run found a quieter trap. In one variant every count is correct and the contract is met, yet the first timeout and the outage raise no alert: a counter that first appears with the value 1 shows no increase. The checkout therefore reports every outcome as 0 when it starts.</p>'
           '<p>The dashboard test then found a mistake in the project itself. The duration metric is in seconds, but its histogram used default limits made for milliseconds, so the 95th percentile showed 4.75 seconds for every mix of orders while the contract and the alerts were green. The limits are fixed, and the mistake stays as a broken variant.</p>',
   ci='<p>Two jobs on every push and pull request, and weekly: lint, types and unit tests, then the journeys against the healthy services and all broken variants, and the same journeys against the alert rules and the dashboard. The gate reports go into the run summary; the captured telemetry is kept as an artifact.</p>',
   limits=['The services are small stand-ins written for the project',
           'Every trace is sampled; with sampling in production a single missing trace is normal',
-          'The detectors know card numbers, email addresses and bearer tokens, not names or free text',
+          'The detectors know fixed forms such as card numbers, IBANs and API keys, not names, postal addresses or free text',
           'The way from a firing alert to a person is not tested, and the dashboard test checks numbers, not layout'],
-  next=['More detectors for sensitive data', 'A messaging step, so a trace has to cross a queue'],
+  next=['The way from a firing alert to a person, with Alertmanager', 'A messaging step, so a trace has to cross a queue'],
  ),
  'mobile-real-device-testing': dict(
   repo='mobile-real-device-testing', workflow='ci.yml', report='docs/images/real-device-results.png',
