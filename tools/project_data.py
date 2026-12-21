@@ -296,7 +296,7 @@ FEATURED = [
       img='opentelemetry-observability', alt='Jaeger trace of a payment timeout: the checkout spans end with errors after one second, the payment spans run on for three seconds', page='opentelemetry-observability-testing',
       report='docs/images/jaeger-timeout-trace.png',
       fact='Nine variants of the same services, each with one telemetry defect, still answer every customer correctly. The gate blocks all nine, each for exactly its own reason, and passes the healthy one.',
-      text='Checks whether a service could be debugged when it fails: five user journeys run against four instrumented services and a real OpenTelemetry Collector, and a contract lists the spans, metrics and correlated logs each one must produce. Missing signals, lost trace context, unmarked errors, high-cardinality metrics and personal data fail the pipeline.',
+      text='Checks whether a service could be debugged when it fails: five user journeys run against five instrumented services and a real OpenTelemetry Collector, and a contract lists the spans, metrics and correlated logs each one must produce. Missing signals, lost trace context, unmarked errors, high-cardinality metrics and personal data fail the pipeline.',
       tags=['OpenTelemetry', 'Distributed tracing', 'Jaeger', 'Prometheus', 'Loki', 'Python', 'pytest', 'Docker Compose', 'GitHub Actions']),
 ]
 
@@ -551,9 +551,9 @@ EVIDENCE_BY_REPO = {
     },
     'opentelemetry-observability-testing': {
         'date': '2026-12-21',
-        'url': 'https://github.com/niranjankagri/opentelemetry-observability-testing/actions/runs/50735273951',
+        'url': 'https://github.com/niranjankagri/opentelemetry-observability-testing/actions/runs/50750961995',
         'label': 'CI run on main',
-        'result': 'On 21 Dec 2026 both jobs passed on main: 168 unit tests, the healthy services with 50 spans, 16 correlated logs and no violation, nine variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, their delivery to the right receiver, all six dashboard panels with the true numbers, and a crashed order that ends with exactly one email to the customer.',
+        'result': 'On 21 Dec 2026 both jobs passed on main: 175 unit tests, the healthy services with 52 spans, 16 correlated logs and no violation, nine variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, their delivery to the right receiver, all six dashboard panels with the true numbers, a crashed order that ends with exactly one email to the customer, and a shipping service killed after the parcel that still ships the order once.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-09',
@@ -832,7 +832,7 @@ COMPARISON_DETAILS = {
     'rag-agent-evals': ('RAG, robustness, security and agent evals; guardrail tests; unit tests of every grader', 'Offline; no model and no browser', 'Versioned case files, graders independent of how an answer was made, strict expected failures, gate as configuration'),
     'java-version-features': ('One test per Java feature, 8 to 27, plus runtime defaults read from the JVM', 'Temurin JDK 8, 11, 17, 21, 25 and 27 through Maven toolchains', 'A tagged test per feature, a JUnit extension logging each run with its JDK, a generated HTML report'),
     'software-supply-chain-security-testing': ('SBOM checks, a two-scanner vulnerability gate, image hardening checks, verification of signed build provenance, a reproducible build, and admission control in a cluster', 'Docker images built in GitHub Actions, scanners as pinned containers, GHCR, a kind cluster with Kyverno', 'Adapters per tool, policy as data with expiring waivers, recorded real output as fixtures, one claim per negative case'),
-    'opentelemetry-observability-testing': ('Traces, metrics, correlated logs and sensitive data per user journey, checked against a contract', 'Four small Flask and Python services and an OpenTelemetry Collector in Docker Compose; Jaeger, Prometheus and Loki on the healthy run', 'Expected signals as data, one function per check, defects as small subclasses, services stopped before the telemetry is read'),
+    'opentelemetry-observability-testing': ('Traces, metrics, correlated logs and sensitive data per user journey, checked against a contract', 'Five small Flask and Python services and an OpenTelemetry Collector in Docker Compose; Jaeger, Prometheus and Loki on the healthy run', 'Expected signals as data, one function per check, defects as small subclasses, services stopped before the telemetry is read'),
     'chaos-resilience-testing': ('Behaviour of a checkout service while its payment provider, inventory service or database is slow or gone', 'Spring Boot 4 on Java 25, PostgreSQL and Toxiproxy in Testcontainers, fakes in the test JVM', 'Bounded fault scenarios under steady load, hypotheses plus six data invariants, an HTML report per run'),
     'pit-mutation-testing': ('Unit tests measured by mutation testing', 'JVM unit tests; no browser matrix', 'Two suites with equal line coverage, boundary tables, exact assertions, 100% mutation gate'),
     'quicktheories-property-based-testing': ('Property-based and stateful unit tests', 'JVM unit tests; no browser matrix', 'Generated inputs, shrinking, oracles, round trips and a model check'),
@@ -871,7 +871,7 @@ COMPARISON_LIMITATIONS = {
     'rag-agent-evals': 'There is no language model, and the RAG cases were written from the documents the retriever was tuned on, so 100 % says it works on what it was built for, not that it generalises.',
     'java-version-features': 'A showcase, not a migration of a real code base; releases 12, 13, 18, 19 and 20 have no feature of their own in it yet, and the HTTP/3 test builds a client without a QUIC server.',
     'software-supply-chain-security-testing': 'SLSA Build L2, not L3; platform admins can still switch the cluster policy off; VEX covers whole packages, not single CVEs; the rebuild matches on linux/amd64 with Docker only.',
-    'opentelemetry-observability-testing': 'Four small stand-in services with every trace sampled; the detectors know fixed forms such as card numbers, IBANs and API keys, not names or postal addresses; the pager and the ticket system are stand-ins.',
+    'opentelemetry-observability-testing': 'Five small stand-in services with every trace sampled; the detectors know fixed forms such as card numbers, IBANs and API keys, not names or postal addresses; the pager and the ticket system are stand-ins.',
     'chaos-resilience-testing': 'The dependencies are fakes in the test JVM, not real provider sandboxes; faults are injected in CI, not in production, and the load is 20 to 30 orders a second.',
     'pit-mutation-testing': 'A small pricing module written for the project; mutation scores of real code bases are lower and take longer to compute.',
     'quicktheories-property-based-testing': 'QuickTheories 0.26 is no longer maintained, and shrinking with mixed generators depends on the JDK (documented in the repository).',
