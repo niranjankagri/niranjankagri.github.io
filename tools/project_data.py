@@ -293,7 +293,7 @@ FEATURED = [
  # 21 spans, 29 metric series, 9 logs, 0 violations; six broken variants blocked for exactly their own rules while every
  # journey still got the right HTTP status. Card image: docs/images/jaeger-timeout-trace.png (left part).
  dict(n=35, badge='Observability', title='Testing Telemetry with OpenTelemetry', repo='opentelemetry-observability-testing', wf='ci.yml', wfname='CI',
-      img='opentelemetry-observability', alt='Jaeger trace of a payment timeout: the checkout spans end with errors after one second, the payment spans run on for three seconds', page='opentelemetry-observability-testing',
+      img='opentelemetry-observability', alt='Jaeger trace of a payment timeout with 14 spans in three services: the address goes to the mailer, the checkout spans end with errors after one second while payments runs on, then the cancellation and the email to the customer follow', page='opentelemetry-observability-testing',
       report='docs/images/jaeger-timeout-trace.png',
       fact='Nine variants of the same services, each with one telemetry defect, still answer every customer correctly. The gate blocks all nine, each for exactly its own reason, and passes the healthy one.',
       text='Checks whether a service could be debugged when it fails: five user journeys run against five instrumented services and a real OpenTelemetry Collector, and a contract lists the spans, metrics and correlated logs each one must produce. Missing signals, lost trace context, unmarked errors, high-cardinality metrics and personal data fail the pipeline.',
