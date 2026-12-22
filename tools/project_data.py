@@ -298,6 +298,15 @@ FEATURED = [
       fact='Nine variants of the same services, each with one telemetry defect, still answer every customer correctly. The gate blocks all nine, each for exactly its own reason, and passes the healthy one.',
       text='Checks whether a service could be debugged when it fails: five user journeys run against five instrumented services and a real OpenTelemetry Collector, and a contract lists the spans, metrics and correlated logs each one must produce. Missing signals, lost trace context, unmarked errors, high-cardinality metrics and personal data fail the pipeline.',
       tags=['OpenTelemetry', 'Distributed tracing', 'Jaeger', 'Prometheus', 'Loki', 'Python', 'pytest', 'Docker Compose', 'GitHub Actions']),
+ # Facts checked 22 Dec 2026 against main 20635fd (CI run 50982014864 green, Pages deployed and checked live):
+ # 116 unit tests (98.3% lines, 88.1% branches), 18 Playwright tests, 8 live contract tests (run locally, all pass);
+ # real search with the marketing sample: 788 postings from four boards, no console errors. Card image: docs/images/results.png.
+ dict(n=36, badge='Web app', title='CV Job Search Engine', repo='cv-job-search-engine', wf='ci.yml', wfname='CI',
+      img='cv-job-search', alt='Results page: 35 of 788 jobs shown; the top card scores 59 as a good match, marked as written in German, with 4 of 5 skills matched and the missing skill in red', page='cv-job-search-engine',
+      report='docs/images/results.png',
+      fact='Reads a CV in the browser, searches four public job boards and ranks every posting with the reasons for its score; the CV is never uploaded, and jobs the person cannot take are marked instead of ranked high.',
+      text='A job search for anyone, in any field, that starts from a CV: PDF, Word or text is read in the browser into an editable profile (roles, skills, years, level, languages, place), four free job boards are searched with it, and seven explainable rules score every posting. A static site on GitHub Pages with a strict Content Security Policy, tested with Vitest, Playwright page objects and weekly contract tests against the real boards.',
+      tags=['TypeScript', 'Vite', 'Vitest', 'Playwright', 'axe-core', 'pdf.js', 'GitHub Pages', 'GitHub Actions']),
 ]
 
 MORE = [
@@ -372,6 +381,7 @@ CATEGORY_BY_REPO = {
     'chaos-resilience-testing': ['Test quality', 'CI/CD'],
     'software-supply-chain-security-testing': ['Security', 'CI/CD'],
     'opentelemetry-observability-testing': ['Test quality', 'CI/CD'],
+    'cv-job-search-engine': ['Web & API', 'CI/CD'],
     'pit-mutation-testing': ['Test quality'],
     'quicktheories-property-based-testing': ['Test quality'],
     'gatling-performance-testing': ['Performance'],
@@ -554,6 +564,12 @@ EVIDENCE_BY_REPO = {
         'url': 'https://github.com/niranjankagri/opentelemetry-observability-testing/actions/runs/50750961995',
         'label': 'CI run on main',
         'result': 'On 21 Dec 2026 both jobs passed on main: 175 unit tests, the healthy services with 52 spans, 16 correlated logs and no violation, nine variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, their delivery to the right receiver, all six dashboard panels with the true numbers, a crashed order that ends with exactly one email to the customer, and a shipping service killed after the parcel that still ships the order once.',
+    },
+    'cv-job-search-engine': {
+        'date': '2026-12-22',
+        'url': 'https://github.com/niranjankagri/cv-job-search-engine/actions/runs/50982014864',
+        'label': 'CI run on main',
+        'result': 'On 22 Dec 2026 both jobs passed on main: lint, types, 116 unit tests with 98% line coverage, the build, and 18 Playwright tests on the production build with the job boards answered from recorded files, including PDF and Word upload, saved jobs after a reload, a board that is down, axe and a keyboard-only run.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-09',
@@ -787,6 +803,7 @@ REPORT_LABELS = {
     'chaos-resilience-testing': 'HTML chaos report screenshot',
     'software-supply-chain-security-testing': 'CI gate summary screenshot',
     'opentelemetry-observability-testing': 'Jaeger trace screenshot',
+    'cv-job-search-engine': 'Results page screenshot',
     'pit-mutation-testing': 'PIT mutation report screenshot',
     'quicktheories-property-based-testing': 'README with the shrinking results table',
     'gatling-performance-testing': 'Gatling response-time chart screenshot',
@@ -833,6 +850,7 @@ COMPARISON_DETAILS = {
     'java-version-features': ('One test per Java feature, 8 to 27, plus runtime defaults read from the JVM', 'Temurin JDK 8, 11, 17, 21, 25 and 27 through Maven toolchains', 'A tagged test per feature, a JUnit extension logging each run with its JDK, a generated HTML report'),
     'software-supply-chain-security-testing': ('SBOM checks, a two-scanner vulnerability gate, image hardening checks, verification of signed build provenance, a reproducible build, and admission control in a cluster', 'Docker images built in GitHub Actions, scanners as pinned containers, GHCR, a kind cluster with Kyverno', 'Adapters per tool, policy as data with expiring waivers, recorded real output as fixtures, one claim per negative case'),
     'opentelemetry-observability-testing': ('Traces, metrics, correlated logs and sensitive data per user journey, checked against a contract', 'Five small Flask and Python services and an OpenTelemetry Collector in Docker Compose; Jaeger, Prometheus and Loki on the healthy run', 'Expected signals as data, one function per check, defects as small subclasses, services stopped before the telemetry is read'),
+    'cv-job-search-engine': ('CV parsing, board adapters, every scoring rule, the controller flow, and the whole page in a browser', 'Chromium on desktop and a Pixel 7 profile; four public job board APIs, recorded for tests and checked live weekly', 'Strategy rules and readers, a source factory, an observer store, injected services, test data builders and page objects'),
     'chaos-resilience-testing': ('Behaviour of a checkout service while its payment provider, inventory service or database is slow or gone', 'Spring Boot 4 on Java 25, PostgreSQL and Toxiproxy in Testcontainers, fakes in the test JVM', 'Bounded fault scenarios under steady load, hypotheses plus six data invariants, an HTML report per run'),
     'pit-mutation-testing': ('Unit tests measured by mutation testing', 'JVM unit tests; no browser matrix', 'Two suites with equal line coverage, boundary tables, exact assertions, 100% mutation gate'),
     'quicktheories-property-based-testing': ('Property-based and stateful unit tests', 'JVM unit tests; no browser matrix', 'Generated inputs, shrinking, oracles, round trips and a model check'),
@@ -872,6 +890,7 @@ COMPARISON_LIMITATIONS = {
     'java-version-features': 'A showcase, not a migration of a real code base; releases 12, 13, 18, 19 and 20 have no feature of their own in it yet, and the HTTP/3 test builds a client without a QUIC server.',
     'software-supply-chain-security-testing': 'SLSA Build L2, not L3; platform admins can still switch the cluster policy off; VEX covers whole packages, not single CVEs; the rebuild matches on linux/amd64 with Docker only.',
     'opentelemetry-observability-testing': 'Five small stand-in services with every trace sampled; the detectors know fixed forms such as card numbers, IBANs and API keys, not names or postal addresses; the pager and the ticket system are stand-ins.',
+    'cv-job-search-engine': 'Four free boards with open APIs, mostly remote and German jobs, so nursing or trades CVs find few postings; the CV reader is rule-based, so unusual layouts need the profile corrected by hand; scanned PDFs cannot be read.',
     'chaos-resilience-testing': 'The dependencies are fakes in the test JVM, not real provider sandboxes; faults are injected in CI, not in production, and the load is 20 to 30 orders a second.',
     'pit-mutation-testing': 'A small pricing module written for the project; mutation scores of real code bases are lower and take longer to compute.',
     'quicktheories-property-based-testing': 'QuickTheories 0.26 is no longer maintained, and shrinking with mixed generators depends on the JDK (documented in the repository).',
