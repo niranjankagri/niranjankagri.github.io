@@ -305,7 +305,7 @@ FEATURED = [
       img='cv-job-search', alt='Results page: 35 of 788 jobs shown; the top card scores 59 as a good match, marked as written in German, with 4 of 5 skills matched and the missing skill in red', page='cv-job-search-engine',
       report='docs/images/results.png',
       fact='Reads a CV in the browser, searches four public job boards and ranks every posting with the reasons for its score; the CV is never uploaded, and jobs the person cannot take are marked instead of ranked high.',
-      text='A job search for anyone, in any field, that starts from a CV: PDF, Word or text is read in the browser into an editable profile (roles, skills, years, level, languages, place), four free job boards are searched with it, and seven explainable rules score every posting. A static site on GitHub Pages with a strict Content Security Policy, tested with Vitest, Playwright page objects and weekly contract tests against the real boards.',
+      text='A job search for anyone, in any field, that starts from a CV: PDF, Word or text is read in the browser into an editable profile (roles, skills, years, level, languages, place), four free job boards are searched with it, and seven explainable rules score every posting. For a chosen job it writes a resume from the CV, without inventing anything, as Word, text or PDF. A static site on GitHub Pages with a strict Content Security Policy, tested with Vitest, Playwright page objects and weekly contract tests against the real boards.',
       tags=['TypeScript', 'Vite', 'Vitest', 'Playwright', 'axe-core', 'pdf.js', 'GitHub Pages', 'GitHub Actions']),
 ]
 
@@ -567,9 +567,9 @@ EVIDENCE_BY_REPO = {
     },
     'cv-job-search-engine': {
         'date': '2026-12-22',
-        'url': 'https://github.com/niranjankagri/cv-job-search-engine/actions/runs/50982014864',
+        'url': 'https://github.com/niranjankagri/cv-job-search-engine/actions/runs/51051485797',
         'label': 'CI run on main',
-        'result': 'On 22 Dec 2026 both jobs passed on main: lint, types, 116 unit tests with 98% line coverage, the build, and 18 Playwright tests on the production build with the job boards answered from recorded files, including PDF and Word upload, saved jobs after a reload, a board that is down, axe and a keyboard-only run.',
+        'result': 'On 22 Dec 2026 both jobs passed on main: lint, types, 147 unit tests with 98% line coverage, the build, and 24 Playwright tests on the production build with the job boards answered from recorded files, including PDF and Word upload, a tailored resume downloaded as Word, saved jobs after a reload, a board that is down, axe and a keyboard-only run.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-09',

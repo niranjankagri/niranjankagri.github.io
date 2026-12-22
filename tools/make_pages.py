@@ -1353,7 +1353,7 @@ PAGES = {
   repo='cv-job-search-engine', workflow='ci.yml', report='docs/images/results.png',
   eyebrow='Featured project 36 · Web app · TypeScript',
   title='CV Job Search Engine',
-  summary='A job search for anyone, in any field, that starts from a CV. The browser reads the CV into a profile, searches four free job boards with it and ranks every posting with the reasons for its score. Nothing is uploaded.',
+  summary='A job search for anyone, in any field, that starts from a CV. The browser reads the CV into a profile, searches four free job boards with it and ranks every posting with the reasons for its score. For the job you choose it writes a resume from your own CV. Nothing is uploaded.',
   purpose='<p>Job boards ask for keywords and list postings by date. A CV already says what someone is looking for: roles, skills, years, languages and where they live.</p>'
           '<p>So the CV is the search. PDF, Word or text is read in the browser into a profile the person can correct, the boards are searched with phrases from it, and seven plain rules score each posting. Every card says what fits, what is missing and what to know before applying, such as a posting written in German or a remote job open only to US residents.</p>'
           '<p>It is meant to be generic: about 350 skills in 21 fields, titles across fields, countries and regions worldwide, and CV headings in several languages. The three sample CVs are a software tester in India, a nurse in Denmark and a marketing manager in Germany.</p>'
@@ -1369,21 +1369,24 @@ PAGES = {
              'Features of each posting are read once and cached, so editing the profile re-ranks several hundred jobs at once without a new search',
              'A job that matches neither skills nor roles is capped at 15, and one that needs a language the person lacks at 59: "strong match" means apply now',
              'Remote jobs closed to the person\'s country are marked "not open to you" instead of being ranked, and can still be shown',
+             'The resume writer only rearranges what the CV says; a skill the job asks for and the CV lacks is listed, and added only when the person confirms it',
              'Board answers are read field by field from unknown JSON, so a changed API gives fewer jobs and a red weekly check, never a broken page'],
   features=['PDF, Word and text CVs, or pasted text; a profile with core and other skills, years from the date ranges, level, languages with CEFR levels and location',
             'Profile editor: chips for roles, skills, languages and excluded words; work preferences; choice of boards',
             'Scoring: skills, title, level, place, age and language rules, with a reason for every point',
+            'A resume for one job, from its card or a pasted description: matching skills first, the closest bullets on top, an editor with live preview, Word, text and PDF through print',
             'Filters for score, remote only, text and saved jobs; saved jobs and the profile stay in the browser until "Forget everything"',
             'Accessible: labelled controls, focus moved to each step, live status messages, axe checks in CI'],
   run='<pre><code>npm ci\nnpm run dev            # http://localhost:5173\nnpm test               # unit tests\nnpm run test:e2e       # builds, serves, runs Playwright\nnpm run test:live      # against the real job boards</code></pre>',
   results=fig('https://raw.githubusercontent.com/niranjankagri/cv-job-search-engine/main/docs/images/results.png',
-              'Results page for the sample marketing manager in Berlin: 35 of 788 jobs shown; the top card scores 59, marked as written in German, with matched skills in green and a missing skill in red',
+              'Results page for the sample marketing manager in Berlin: 29 of 779 jobs shown; the top card scores 68 as a good match, with matched skills in green, a missing skill in red and a Create resume button',
               'A real search with the sample marketing manager CV.') +
-          '<p>22 Dec 2026, CI on main: 116 unit tests with 98% line coverage and 18 Playwright tests passed, and the deployed page was checked to serve the new build. A real search with the sample marketing CV ranked 788 postings from the four boards in the browser.</p>'
+          '<p>22 Dec 2026, CI on main: 147 unit tests with 98% line coverage and 24 Playwright tests passed, and the deployed page was checked to serve the new build. A real search with the sample marketing CV ranked 779 postings from the four boards in the browser.</p>'
           '<p>Real data changed the rules: an internship ranked third for an experienced marketing manager until the level rule pushed internships down, and German-language postings were "strong" matches for someone with German B1 until the language cap.</p>',
   ci='<p>On every push and pull request: lint, type check, unit tests with coverage thresholds, build, and Playwright on the production build with the boards answered from recorded files and a fixed clock. After a merge the site is deployed and the live page is checked. Weekly, contract tests call the four real boards.</p>',
   limits=['Four free boards with open APIs: mostly remote and German jobs; the big boards have no API a page may call',
           'Rule-based reading: an unusual CV layout needs the profile corrected by hand',
+          'The resume rearranges the CV; it does not write new sentences about the person\'s work',
           'Scanned PDFs have no text layer and cannot be read'],
   next=['More boards with open APIs, one adapter each', 'A view of the skills missing across all good matches: what to learn next'],
  ),
