@@ -61,3 +61,5 @@
 - 2026-12-14: PR #54, CI run 49263315896: 12 captures differ only in the project count 41 -> 42 (each difference one digit-sized box, at most 13x13 px, sizes unchanged; checked side by side). Nothing else changed.
 
 - 2026-12-20: PR #65, CI run 50592406232: 12 captures differ only in the project count 42 -> 43 (each difference one digit-sized box, at most 12x13 px, sizes unchanged; checked side by side). Nothing else changed.
+
+- 2026-12-22: PR #79, CI run 50983121353: 12 captures differ only in the project count 43 -> 44 (each difference one digit-sized box, at most 13x13 px, sizes unchanged; checked side by side). Nothing else changed.
