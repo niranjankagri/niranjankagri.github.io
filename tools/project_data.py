@@ -298,8 +298,8 @@ FEATURED = [
       fact='Nine variants of the same services, each with one telemetry defect, still answer every customer correctly. The gate blocks all nine, each for exactly its own reason, and passes the healthy one.',
       text='Checks whether a service could be debugged when it fails: five user journeys run against five instrumented services and a real OpenTelemetry Collector, and a contract lists the spans, metrics and correlated logs each one must produce. Missing signals, lost trace context, unmarked errors, high-cardinality metrics and personal data fail the pipeline.',
       tags=['OpenTelemetry', 'Distributed tracing', 'Jaeger', 'Prometheus', 'Loki', 'Python', 'pytest', 'Docker Compose', 'GitHub Actions']),
- # Facts checked 24 Dec 2026 against main 881881c, v2.2.0 (CI run 51598050685 green, Pages deployed and checked live):
- # 795 unit and integration tests (98.7% lines, 89.5% branches), 112 Playwright tests, 25 live contract tests (run locally, all pass; Adzuna skipped, no key);
+ # Facts checked 25 Dec 2026 against main 87dd4ab, v2.2.3 (CI run 51755668373 green, Pages deployed and checked live):
+ # 817 unit and integration tests, 113 Playwright tests, 25 live contract tests (run locally, all pass; Adzuna skipped, no key);
  # real search with the marketing sample: 1,182 postings from eight boards. Server not deployed yet. Card image: docs/images/jobs.png.
  dict(n=36, badge='Web app', title='CV Job Search Engine', repo='cv-job-search-engine', wf='ci.yml', wfname='CI',
       img='cv-job-search', alt='Discover jobs page: jobs found on eight boards, filters, and 67 of 1182 jobs shown; the top card scores 87 as a strong match, eligible now, with 6 of 6 required skills', page='cv-job-search-engine',
@@ -566,10 +566,10 @@ EVIDENCE_BY_REPO = {
         'result': 'On 21 Dec 2026 both jobs passed on main: 175 unit tests, the healthy services with 52 spans, 16 correlated logs and no violation, nine variants with broken telemetry, each blocked for exactly the expected rules, the alert rules, quiet in normal traffic and firing on a timeout and an outage, their delivery to the right receiver, all six dashboard panels with the true numbers, a crashed order that ends with exactly one email to the customer, and a shipping service killed after the parcel that still ships the order once.',
     },
     'cv-job-search-engine': {
-        'date': '2026-12-24',
-        'url': 'https://github.com/niranjankagri/cv-job-search-engine/actions/runs/51598050685',
+        'date': '2026-12-25',
+        'url': 'https://github.com/niranjankagri/cv-job-search-engine/actions/runs/51755668373',
         'label': 'CI run on main',
-        'result': 'On 24 Dec 2026 both jobs passed on main: lint, types, 795 unit and integration tests, the build, and 112 Playwright tests on the production build with the job boards answered from recorded files, including PDF and Word upload, resumes and letters, the application tracker, backup and restore, a board that is down, the main paths in Firefox and WebKit, and axe in light and dark.',
+        'result': 'On 25 Dec 2026 both jobs passed on main: lint, types, 817 unit and integration tests, the build, and 113 Playwright tests on the production build with the job boards answered from recorded files, including PDF and Word upload, resumes and letters, the application tracker, backup and restore, a board that is down, the main paths in Firefox and WebKit, and axe in light and dark.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-09',
