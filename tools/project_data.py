@@ -210,8 +210,8 @@ FEATURED = [
       fact='API tests, DeepEval, Ragas and a Promptfoo red team feed one quality gate on every pull request, offline and free. Reworded questions give the honest number: 7 of 14 get "I don\'t have that information", but every answer stays grounded in its citation and none of 16 attacks leaks a secret.',
       text='A help-desk chatbot for a fictional climbing gym behind a FastAPI API, with staff-only secrets and a planted prompt injection in its knowledge base. Weekly, real local models answer and judge through Ollama in CI, and the run records where the model invents and where the judges disagree.',
       tags=['Python 3.13', 'FastAPI', 'DeepEval', 'Ragas', 'Promptfoo', 'Ollama']),
- # Facts checked 25 Dec 2026 against main f0d9047 (CI run 51745095056 green: 68 unit, 8 browser and 6 replayed agent tests).
- # Real model: qwen2.5:14b, model run 51736650800, 3 of 6 runs through the quality gate, one false finding (README
+ # Facts checked 26 Dec 2026 against main 27809b2 (CI run 51958250247 green: 86 unit, 9 browser and 6 replayed agent tests).
+ # Real model: qwen2.5:14b, model run 51949565972, 3 of 6 runs through the quality gate, one false finding (README
  # "What the recorded model did"). Card image: docs/images/agent-report.png (report.md of the replayed privacy run).
  dict(n=27, badge='Testing agent', title='Bounded Testing Agent (MCP)', repo='bounded-testing-agent', wf='ci.yml', wfname='CI',
       img='bounded-testing-agent', alt='Report of a replayed agent run: finding R5, the test user can read another customer\'s booking, with a database step and an API step as evidence', page='bounded-testing-agent',
@@ -512,10 +512,10 @@ EVIDENCE_BY_REPO = {
         'result': 'On 12 Dec 2026 the weekly quality gate passed on main: all 22 checks within their limits; pytest 174 passed, with 10 known misses as strict expected failures. Four real-model runs from 26 Nov are in the README.',
     },
     'bounded-testing-agent': {
-        'date': '2026-12-25',
-        'url': 'https://github.com/niranjankagri/bounded-testing-agent/actions/runs/51745095056',
+        'date': '2026-12-26',
+        'url': 'https://github.com/niranjankagri/bounded-testing-agent/actions/runs/51958250247',
         'label': 'CI run on main',
-        'result': 'On 25 Dec 2026 all three required jobs passed on main: 68 unit tests (every guardrail with a scripted model), 8 browser tests, and the 6 recorded real-model runs replayed, each ending exactly as the model\'s run did.',
+        'result': 'On 26 Dec 2026 all three required jobs passed on main: 86 unit tests (every guardrail with a scripted model), 9 browser tests, and the 6 recorded real-model runs replayed, each ending exactly as the model\'s run did.',
     },
     'jmeter-performance-testing': {
         'date': '2026-12-12',
