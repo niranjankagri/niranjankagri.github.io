@@ -113,6 +113,25 @@ def exercise_architecture(
     page.set_viewport_size({"width": 1440, "height": 1000})
 
 
+EXTERNAL_IMAGE_RETRY_SECONDS = (2, 5, 10)
+
+
+def broken_images(page) -> list[dict]:
+    """Wait until every image has finished and return the content images that did not decode."""
+    page.wait_for_function(
+        "Array.from(document.images).every(image => image.complete)", timeout=30000
+    )
+    return page.evaluate(
+        """() => Array.from(document.images)
+          .filter(image => !image.classList.contains('ci') && image.naturalWidth === 0)
+          .map(image => ({
+            src: image.currentSrc || image.src,
+            alt: image.alt,
+            local: new URL(image.currentSrc || image.src, location.href).origin === location.origin
+          }))"""
+    )
+
+
 def reveal_and_verify_images(page, route: str) -> None:
     """Reveal lazy content and require every content image to decode successfully."""
     page.evaluate(
@@ -122,14 +141,28 @@ def reveal_and_verify_images(page, route: str) -> None:
           window.scrollTo(0, document.body.scrollHeight);
         }"""
     )
-    page.wait_for_function(
-        "Array.from(document.images).every(image => image.complete)", timeout=30000
-    )
-    failures = page.evaluate(
-        """() => Array.from(document.images)
-          .filter(image => !image.classList.contains('ci') && image.naturalWidth === 0)
-          .map(image => ({src: image.currentSrc || image.src, alt: image.alt}))"""
-    )
+    failures = broken_images(page)
+    # The project images come from GitHub. One failed download there blocked a release twice on 27 Dec 2026, so
+    # images of other sites get more tries; an image of this site, or one that stays broken, still fails.
+    # The number in the address is for WebKit, which otherwise answers from its memory without a new download.
+    for attempt, wait_seconds in enumerate(EXTERNAL_IMAGE_RETRY_SECONDS, start=1):
+        if not failures or any(item["local"] for item in failures):
+            break
+        print(
+            f"{route}: trying again in {wait_seconds} s: {sorted({item['src'] for item in failures})}"
+        )
+        page.wait_for_timeout(wait_seconds * 1000)
+        page.evaluate(
+            """attempt => Array.from(document.images)
+              .filter(image => !image.classList.contains('ci') && image.naturalWidth === 0)
+              .forEach(image => {
+                const address = new URL(image.src, location.href);
+                address.searchParams.set('retry', attempt);
+                image.src = address.href;
+              })""",
+            attempt,
+        )
+        failures = broken_images(page)
     assert not failures, (route, failures)
 
 
