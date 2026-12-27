@@ -147,7 +147,7 @@ FEATURED = [
       tags=['Java 21', 'Selenium 4', 'Healenium', 'TestNG', 'Docker']),
 
  # Facts checked 16 Nov 2026 against main 589c9ae (scheduled CI run 43551387965 green, 14 Nov): weak 15 tests 42/81 killed (52 %),
- # strong 40 tests 81/81 (100 %), both 100 % line coverage in JaCoCo (91/91); PIT 1.30.2 STRONGER mutators.
+ # strong 41 tests 81/81 (100 %), both 100 % line coverage in JaCoCo (91/91); PIT 1.30.2 STRONGER mutators.
  dict(n=20, badge='Mutation testing', title='Mutation Testing with PIT', repo='pit-mutation-testing', wf='ci.yml', wfname='CI',
       img='pit', alt='PIT report of the weak suite: 100 percent line coverage but a mutation score of 52 percent', page='pit-mutation-testing',
       report='docs/images/pit-index-weak.png',
@@ -572,9 +572,9 @@ EVIDENCE_BY_REPO = {
         'result': 'On 25 Dec 2026 both jobs passed on main: lint, types, 817 unit and integration tests, the build, and 113 Playwright tests on the production build with the job boards answered from recorded files, including PDF and Word upload, resumes and letters, the application tracker, backup and restore, a board that is down, the main paths in Firefox and WebKit, and axe in light and dark.',
     },
     'pit-mutation-testing': {
-        'date': '2026-12-09',
-        'url': 'https://github.com/niranjankagri/pit-mutation-testing/actions/runs/47478896052',
-        'label': 'Scheduled CI run #9 on main (5 Dec 2026)',
+        'date': '2026-12-27',
+        'url': 'https://github.com/niranjankagri/pit-mutation-testing/actions/runs/52064368704',
+        'label': 'CI run #14 on main (27 Dec 2026)',
     },
     'quicktheories-property-based-testing': {
         'date': '2026-12-19',

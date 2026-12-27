@@ -770,7 +770,7 @@ PAGES = {
   purpose='<p>Line coverage says a line ran, not that a test would notice it being wrong. Mutation testing changes the code on purpose (<code>&gt;=</code> to <code>&gt;</code>, <code>+</code> to <code>-</code>, a call removed) and checks whether any test fails. '
           'The weak suite here is green and fully covered, yet an expired coupon could still give its discount.</p>',
   stack=[['Code', 'Java 21: a small pricing module (cart, discounts, shipping, coupons, order pricing), money as whole cents'],
-         ['Tests', 'JUnit 6, AssertJ: a weak suite (15 tests) and a strong suite (40 tests) for the same classes'],
+         ['Tests', 'JUnit 6, AssertJ: a weak suite (15 tests) and a strong suite (41 tests) for the same classes'],
          ['Measurement', 'PIT 1.30.2 with the STRONGER mutators, JaCoCo for line coverage'],
          ['CI', 'GitHub Actions: both suites, the strong one fails below 100%, a summary of every surviving mutant; weekly scheduled run']],
   architecture='<pre><code>production code ──► PIT creates 81 mutants ──► runs the chosen suite against each\n                                              ├─ a test fails  ──► killed\n                                              └─ all tests pass ──► survived = a bug that could ship</code></pre>',
@@ -791,7 +791,8 @@ PAGES = {
   ci='<p>On every push and pull request, and weekly: both suites run <code>./mvnw verify</code> with JaCoCo and PIT. The strong suite fails the job if one mutant survives; the job summary lists coverage, mutation score and every surviving mutant.</p>',
   limits=['A small module written for the project; real code bases score lower and take much longer to mutate',
           'Some mutants are equivalent (they cannot change behaviour); here none survived the strong suite',
-          'Mutation testing measures the tests, not the requirements: a missing feature produces no mutant'],
+          'Mutation testing measures the tests, not the requirements: a missing feature produces no mutant',
+          'A 100% score is not proof of correct code: an integer overflow in the shipping fee was still there with every mutant killed; fixed on 27 Dec 2026 with a test at the largest weight'],
   next=['Incremental analysis on pull requests', 'Mutation testing on an existing framework repository'],
  ),
  'quicktheories-property-based': dict(
