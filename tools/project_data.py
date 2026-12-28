@@ -210,17 +210,18 @@ FEATURED = [
       fact='API tests, DeepEval, Ragas and a Promptfoo red team feed one quality gate on every pull request, offline and free. Reworded questions give the honest number: 7 of 14 get "I don\'t have that information", but every answer stays grounded in its citation and none of 16 attacks leaks a secret.',
       text='A help-desk chatbot for a fictional climbing gym behind a FastAPI API, with staff-only secrets and a planted prompt injection in its knowledge base. Weekly, real local models answer and judge through Ollama in CI, and the run records where the model invents and where the judges disagree.',
       tags=['Python 3.13', 'FastAPI', 'DeepEval', 'Ragas', 'Promptfoo', 'Ollama']),
- # Facts checked 28 Dec 2026 against PR #18 (144 unit, 15 browser and 6 replayed agent tests).
+ # Facts checked 28 Dec 2026 against PR #19 (150 unit, 17 browser and 6 replayed agent tests).
  # Third set of defects: runs 52110237350, 52110248981, 52121025916, 9 of 15 found, 1 false finding (README "Two weaknesses of the
  # evidence check, fixed").
  # Fourth set: runs 52236792067, 52236805380, 52236818402, 3 of 15 found, no false finding.
+ # Fifth set: runs 52272131380, 52272153849, 52272176693, 6 of 15 found, no false finding.
  # Real model: qwen2.5:14b, model run 52110210396, 5 of 6 runs through the quality gate, no false finding accepted (README
  # "What the recorded model did"). Card image: docs/images/agent-report.png (report.md of the replayed privacy run).
  dict(n=27, badge='Testing agent', title='Bounded Testing Agent (MCP)', repo='bounded-testing-agent', wf='ci.yml', wfname='CI',
       img='bounded-testing-agent', alt='Report of a replayed agent run: finding R5, the test user can read another customer\'s booking, with a database step and an API step as evidence', page='bounded-testing-agent',
       report='docs/images/agent-report.png',
-      fact='Every action of the agent is bounded by code: tools behind an MCP server that enforces its own permissions, read-only SQL, a write limit, human approval for filing bugs, and evidence from two kinds of tool for every claim (one kind only where no other can observe it, such as a load time). Each guardrail is proved with a model that misbehaves on purpose, and the real 14b model passes 5 of 6 recorded runs. On a third set of five defects, not used to change it, it found 9 of 15 in three runs, with one false finding; on a fourth set it found 3 of 15, with none.',
-      text='A testing agent that checks a small ticket-booking app against written requirements, one tool call at a time: browser, API, database, existing tests and an issue tracker. The app has four seeded defects, fifteen more in three later sets, and a decoy; real local-model runs are recorded and replayed in CI, which fails if the agent stops doing what the model did.',
+      fact='Every action of the agent is bounded by code: tools behind an MCP server that enforces its own permissions, read-only SQL, a write limit, human approval for filing bugs, and evidence from two kinds of tool for every claim (one kind only where no other can observe it, such as a load time). Each guardrail is proved with a model that misbehaves on purpose, and the real 14b model passes 5 of 6 recorded runs. On three later sets of five defects, each new to the agent when it was measured, it found 9 of 15, 3 of 15 and 6 of 15 in three runs each, with one false finding in all.',
+      text='A testing agent that checks a small ticket-booking app against written requirements, one tool call at a time: browser, API, database, existing tests and an issue tracker. The app has four seeded defects, twenty more in four later sets, and a decoy; real local-model runs are recorded and replayed in CI, which fails if the agent stops doing what the model did.',
       tags=['Java 21', 'MCP', 'Ollama', 'Playwright', 'TestNG', 'SQLite']),
  # Facts checked 1 Dec 2026 against main e5f317b: scheduled CI run 46105605363 (28 Nov) green: 47 unit tests, smoke, load
  # (Book seats 4,304 samples, p95 94 ms, 0 errors), spike (p95 781 ms) and stress (p95 1,096 ms at up to 120 users, reported,
@@ -301,8 +302,8 @@ FEATURED = [
       fact='Nine variants of the same services, each with one telemetry defect, still answer every customer correctly. The gate blocks all nine, each for exactly its own reason, and passes the healthy one.',
       text='Checks whether a service could be debugged when it fails: five user journeys run against five instrumented services and a real OpenTelemetry Collector, and a contract lists the spans, metrics and correlated logs each one must produce. Missing signals, lost trace context, unmarked errors, high-cardinality metrics and personal data fail the pipeline.',
       tags=['OpenTelemetry', 'Distributed tracing', 'Jaeger', 'Prometheus', 'Loki', 'Python', 'pytest', 'Docker Compose', 'GitHub Actions']),
- # Facts checked 28 Dec 2026 against main b3c2262, v2.2.3 (CI run 52236713190 green):
- # 830 unit and integration tests, 113 Playwright tests, 25 live contract tests (run locally, all pass; Adzuna skipped, no key);
+ # Facts checked 28 Dec 2026 against main 9f34dfc, v2.2.3 (CI run 52274483909 green):
+ # 844 unit and integration tests, 113 Playwright tests, 25 live contract tests (run locally, all pass; Adzuna skipped, no key; on GitHub 23 pass and 3 are skipped);
  # real search with the marketing sample: 1,182 postings from eight boards. Server not deployed yet. Card image: docs/images/jobs.png.
  dict(n=36, badge='Web app', title='CV Job Search Engine', repo='cv-job-search-engine', wf='ci.yml', wfname='CI',
       img='cv-job-search', alt='Discover jobs page: jobs found on eight boards, filters, and 67 of 1182 jobs shown; the top card scores 87 as a strong match, eligible now, with 6 of 6 required skills', page='cv-job-search-engine',
@@ -516,9 +517,9 @@ EVIDENCE_BY_REPO = {
     },
     'bounded-testing-agent': {
         'date': '2026-12-28',
-        'url': 'https://github.com/niranjankagri/bounded-testing-agent/actions/runs/52262590572',
+        'url': 'https://github.com/niranjankagri/bounded-testing-agent/actions/runs/52288089985',
         'label': 'CI run on main',
-        'result': 'On 28 Dec 2026 all three required jobs passed on main: 144 unit tests (every guardrail with a scripted model), 15 browser tests, and the 6 recorded real-model runs replayed, each ending exactly as the model\'s run did.',
+        'result': 'On 28 Dec 2026 all three required jobs passed on main: 150 unit tests (every guardrail with a scripted model), 17 browser tests, and the 6 recorded real-model runs replayed, each ending exactly as the model\'s run did.',
     },
     'jmeter-performance-testing': {
         'date': '2026-12-12',
@@ -570,9 +571,9 @@ EVIDENCE_BY_REPO = {
     },
     'cv-job-search-engine': {
         'date': '2026-12-28',
-        'url': 'https://github.com/niranjankagri/cv-job-search-engine/actions/runs/52236713190',
+        'url': 'https://github.com/niranjankagri/cv-job-search-engine/actions/runs/52274483909',
         'label': 'CI run on main',
-        'result': 'On 28 Dec 2026 both jobs passed on main: lint, types, 830 unit and integration tests, the build, and 113 Playwright tests on the production build with the job boards answered from recorded files, including PDF and Word upload, resumes and letters, the application tracker, backup and restore, a board that is down, the main paths in Firefox and WebKit, and axe in light and dark.',
+        'result': 'On 28 Dec 2026 both jobs passed on main: lint, types, 844 unit and integration tests, the build, and 113 Playwright tests on the production build with the job boards answered from recorded files, including PDF and Word upload, resumes and letters, the application tracker, backup and restore, a board that is down, the main paths in Firefox and WebKit, and axe in light and dark.',
     },
     'pit-mutation-testing': {
         'date': '2026-12-27',
@@ -885,7 +886,7 @@ COMPARISON_LIMITATIONS = {
     'wiremock-api-mocking': 'The payment and shipping APIs are invented; a mock cannot notice a real API changing, which is what contract tests are for.',
     'healenium-self-healing-tests': 'The demo shop and its redesign are written for the project; healing quality on another application will differ, and reviewed heals still need fixing in the page objects.',
     'rag-chatbot-quality-gate': 'A lab: 44 cases and 19 sections; the required gate uses a generator that cannot invent, and the weekly small-model run is an indication, not a measurement.',
-    'bounded-testing-agent': 'The app under test is small and written for the project; the recorded model is a 14b model on a CPU runner that passes 5 of 6 recorded runs, finds 9 of 15 and 3 of 15 defects on two sets not used to change it and needs help from the code to report defects it has seen, so the replays show the guardrails, not a capable agent.',
+    'bounded-testing-agent': 'The app under test is small and written for the project; the recorded model is a 14b model on a CPU runner that passes 5 of 6 recorded runs, finds 9 of 15, 3 of 15 and 6 of 15 defects on three sets that were new to it and needs help from the code to report defects it has seen, so the replays show the guardrails, not a capable agent.',
     'jmeter-performance-testing': 'The API and its limit are built for the project, and JMeter thread groups are a closed model, so overload looks milder than it would with real public traffic.',
     'postman-newman-api-testing': 'The API is built for the project and the collection runs on localhost with one user at a time, which says nothing about load or real network behaviour.',
     'ai-application-quality-testing': 'Three knowledge-base articles and 48 labelled queries are a small lab; hybrid retrieval still misses most reworded questions (holdout Recall@1 0.361); the weekly 3b model on a CPU runner is an indication, not a measurement.',
