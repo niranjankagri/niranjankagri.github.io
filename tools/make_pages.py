@@ -155,8 +155,8 @@ PAGES = {
   purpose='<p>Shows how a test platform for a real product is designed, built, documented and operated, not just a test suite. '
           'It tests <b>ShopEase Admin</b>, a small shop back office kept in the same repository, so one business record can be checked '
           'through the UI, the REST API and the database. It is a portfolio project, not a framework running in a company.</p>',
-  stack=[['Language / build', 'Java 17, Maven (multi-module)'], ['Test runner', 'TestNG 7.12'], ['UI', 'Selenium 4 (local and Selenium Grid)'],
-         ['API', 'REST Assured 6, Jackson, JSON Schema validation'], ['Database', 'JDBC (H2), parameterised queries'], ['Assertions / data', 'AssertJ, Datafaker, JSON and CSV files'],
+  stack=[['Language / build', 'Java 17, Maven (multi-module)'], ['Test runner', 'TestNG 7.13'], ['UI', 'Selenium 4 (local and Selenium Grid)'],
+         ['API', 'REST Assured 7, Jackson, JSON Schema validation'], ['Database', 'JDBC (H2), parameterised queries'], ['Assertions / data', 'AssertJ, Datafaker, JSON and CSV files'],
          ['Logging / reporting', 'SLF4J + Logback per thread and test; Allure 3'], ['Containers', 'Docker, docker compose, Selenium Grid (hub + Chrome, Firefox, Edge nodes)'],
          ['CI/CD', 'GitHub Actions, Dependabot, dependency review, Checkstyle']],
   architecture=ENTERPRISE_SVG + '<p>Layers depend downwards only: tests contain no Selenium, HTTP or SQL. The repository documents the architecture in '
@@ -540,7 +540,7 @@ PAGES = {
             'Quality gate: framework and safety rules, javac against the test classpath, three runs each with its own evidence folder',
             'Approve step: only gate-passed drafts, rules re-checked after reviewer edits, @AiDrafted(model, reviewedBy, reviewedOn) added',
             'Failure triage: error, console, DOM, screenshot, test case and test code in; verdict, confidence, quoted evidence and a draft bug ticket out',
-            '52 tests that need no API key: app rules and API, every gate rule rejecting a crafted bad draft, real gate runs, replay, sample mode, approve marking and its refusal of sample drafts',
+            '55 tests that need no API key: app rules and API, every gate rule rejecting a crafted bad draft, real gate runs, replay, sample mode, approve marking and its refusal of sample drafts',
             'Sample mode: hand-written answers in Claude\'s answer shape run the real gate, repair loop and triage report without a key; every report says the answer is not from Claude, and samples can never be approved',
             'Design notes and 82 interview questions on AI-assisted testing, linked to the code (Markdown + PDF)'],
   run='<pre><code>mvnw.cmd test                       :: app + tooling tests, no key needed\nmvnw.cmd test -Dsuite=ui            :: UI tests\nai generate TC-103                  :: Claude drafts, the gate checks (needs ANTHROPIC_API_KEY)\nai approve TC-103 Your Name         :: move a passed draft into src/test</code></pre>',
