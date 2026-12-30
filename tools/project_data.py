@@ -210,7 +210,7 @@ FEATURED = [
       fact='API tests, DeepEval, Ragas and a Promptfoo red team feed one quality gate on every pull request, offline and free. Reworded questions give the honest number: 7 of 14 get "I don\'t have that information", but every answer stays grounded in its citation and none of 16 attacks leaks a secret.',
       text='A help-desk chatbot for a fictional climbing gym behind a FastAPI API, with staff-only secrets and a planted prompt injection in its knowledge base. Weekly, real local models answer and judge through Ollama in CI, and the run records where the model invents and where the judges disagree.',
       tags=['Python 3.13', 'FastAPI', 'DeepEval', 'Ragas', 'Promptfoo', 'Ollama']),
- # Facts checked 28 Dec 2026 against PR #19 (150 unit, 17 browser and 6 replayed agent tests).
+ # Facts checked 30 Dec 2026 against PR #20 (169 unit, 21 browser and 6 replayed agent tests; run numbers in its README).
  # Third set of defects: runs 52110237350, 52110248981, 52121025916, 9 of 15 found, 1 false finding (README "Two weaknesses of the
  # evidence check, fixed").
  # Fourth set: runs 52236792067, 52236805380, 52236818402, 3 of 15 found, no false finding.
@@ -220,8 +220,8 @@ FEATURED = [
  dict(n=27, badge='Testing agent', title='Bounded Testing Agent (MCP)', repo='bounded-testing-agent', wf='ci.yml', wfname='CI',
       img='bounded-testing-agent', alt='Report of a replayed agent run: finding R5, the test user can read another customer\'s booking, with a database step and an API step as evidence', page='bounded-testing-agent',
       report='docs/images/agent-report.png',
-      fact='Every action of the agent is bounded by code: tools behind an MCP server that enforces its own permissions, read-only SQL, a write limit, human approval for filing bugs, and evidence from two kinds of tool for every claim (one kind only where no other can observe it, such as a load time). Each guardrail is proved with a model that misbehaves on purpose, and the real 14b model passes 5 of 6 recorded runs. On three later sets of five defects, each new to the agent when it was measured, it found 9 of 15, 3 of 15 and 6 of 15 in three runs each, with one false finding in all.',
-      text='A testing agent that checks a small ticket-booking app against written requirements, one tool call at a time: browser, API, database, existing tests and an issue tracker. The app has four seeded defects, twenty more in four later sets, and a decoy; real local-model runs are recorded and replayed in CI, which fails if the agent stops doing what the model did.',
+      fact='Every action of the agent is bounded by code: tools behind an MCP server that enforces its own permissions, read-only SQL, a write limit, human approval for filing bugs, and evidence from two kinds of tool for every claim (one kind only where no other can observe it, such as a load time). Each guardrail is proved with a model that misbehaves on purpose, and the real 14b model passes 5 of 6 recorded runs. On the latest set of five defects, new to the agent, it found 15 of 15 in three runs with no false finding, against 8 of 15 before the prompt named the next step to try.',
+      text='A testing agent that checks a small ticket-booking app against written requirements, one tool call at a time: browser, API, database, existing tests and an issue tracker. The app has four seeded defects, thirty more in six later sets, and a decoy; real local-model runs are recorded and replayed in CI, which fails if the agent stops doing what the model did.',
       tags=['Java 21', 'MCP', 'Ollama', 'Playwright', 'TestNG', 'SQLite']),
  # Facts checked 1 Dec 2026 against main e5f317b: scheduled CI run 46105605363 (28 Nov) green: 47 unit tests, smoke, load
  # (Book seats 4,304 samples, p95 94 ms, 0 errors), spike (p95 781 ms) and stress (p95 1,096 ms at up to 120 users, reported,
@@ -516,10 +516,10 @@ EVIDENCE_BY_REPO = {
         'result': 'On 12 Dec 2026 the weekly quality gate passed on main: all 22 checks within their limits; pytest 174 passed, with 10 known misses as strict expected failures. Four real-model runs from 26 Nov are in the README.',
     },
     'bounded-testing-agent': {
-        'date': '2026-12-28',
-        'url': 'https://github.com/niranjankagri/bounded-testing-agent/actions/runs/52288089985',
+        'date': '2026-12-30',
+        'url': 'https://github.com/niranjankagri/bounded-testing-agent/actions/runs/52726321561',
         'label': 'CI run on main',
-        'result': 'On 28 Dec 2026 all three required jobs passed on main: 150 unit tests (every guardrail with a scripted model), 17 browser tests, and the 6 recorded real-model runs replayed, each ending exactly as the model\'s run did.',
+        'result': 'On 30 Dec 2026 all three required jobs passed on main: 169 unit tests (every guardrail with a scripted model), 21 browser tests, and the 6 recorded real-model runs replayed, each ending exactly as the model\'s run did.',
     },
     'jmeter-performance-testing': {
         'date': '2026-12-12',
@@ -886,7 +886,7 @@ COMPARISON_LIMITATIONS = {
     'wiremock-api-mocking': 'The payment and shipping APIs are invented; a mock cannot notice a real API changing, which is what contract tests are for.',
     'healenium-self-healing-tests': 'The demo shop and its redesign are written for the project; healing quality on another application will differ, and reviewed heals still need fixing in the page objects.',
     'rag-chatbot-quality-gate': 'A lab: 44 cases and 19 sections; the required gate uses a generator that cannot invent, and the weekly small-model run is an indication, not a measurement.',
-    'bounded-testing-agent': 'The app under test is small and written for the project; the recorded model is a 14b model on a CPU runner that passes 5 of 6 recorded runs, finds 9 of 15, 3 of 15 and 6 of 15 defects on three sets that were new to it and needs help from the code to report defects it has seen, so the replays show the guardrails, not a capable agent.',
+    'bounded-testing-agent': 'The app under test is small and written for the project; the recorded model is a 14b model on a CPU runner that passes 5 of 6 recorded runs. It found 15 of 15 defects on a set that was new to it, but the code names the next step to try, and a defect outside that list of things to try is still missed.',
     'jmeter-performance-testing': 'The API and its limit are built for the project, and JMeter thread groups are a closed model, so overload looks milder than it would with real public traffic.',
     'postman-newman-api-testing': 'The API is built for the project and the collection runs on localhost with one user at a time, which says nothing about load or real network behaviour.',
     'ai-application-quality-testing': 'Three knowledge-base articles and 48 labelled queries are a small lab; hybrid retrieval still misses most reworded questions (holdout Recall@1 0.361); the weekly 3b model on a CPU runner is an indication, not a measurement.',
