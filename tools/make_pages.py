@@ -1380,7 +1380,7 @@ PAGES = {
   stack=[['App', 'TypeScript 6 and Vite 8, no framework; a small DOM builder that sets text only, never HTML'],
          ['CV reading', 'pdf.js loaded only when a PDF is opened; .docx read by a small ZIP reader with the browser\'s DecompressionStream'],
          ['Job boards', 'Remotive, Jobicy, Remote OK, RemoteJobs.org, We Work Remotely, Arbeitnow (Europe and UK) and Platsbanken (Sweden), plus company career pages on Greenhouse, Ashby, Lever, Recruitee and Workable: free interfaces that allow browser calls'],
-         ['Hosting', 'GitHub Pages, without a server; Content Security Policy limits scripts to the site and requests to the job services. An optional small Node server, not deployed yet, adds boards that refuse browser calls'],
+         ['Hosting', 'GitHub Pages for the page; Content Security Policy limits scripts to the site and requests to the job services. A small Node server on Render (free plan, sleeps when idle) adds boards that refuse browser calls: Himalayas, Working Nomads and career pages on Workday and SmartRecruiters. The page works without it'],
          ['Tests and CI', 'Vitest with V8 coverage, Playwright in Chromium, Firefox and WebKit with axe-core, weekly live contract tests; GitHub Actions and a deploy check of the live page']],
   architecture='<pre><code>CV file ─► readers (PDF, Word, text) ─► text ─► profile parser ─► Profile (editable)\nProfile ─► query builder ─► board and company adapters (factory) ─► cache ─► jobs\njobs ─► features per job (cached) ─► scoring rules + eligibility ─► scorer ─► ranked jobs with reasons\nCV + job ─► resume, cover letter, interview questions ─► application tracker\n           controller ─► store (observer) ─► page components</code></pre>',
   decisions=['No server needed: the CV is read in the browser, and the site costs nothing to host. The optional server passes on job searches only, to services it knows, and is no open proxy',
@@ -1414,7 +1414,7 @@ PAGES = {
           'Rule-based reading: an unusual CV layout needs the profile corrected by hand',
           'The resume rearranges the CV; it does not write new sentences about the person\'s work',
           'Scanned PDFs have no text layer and cannot be read'],
-  next=['Deploy the optional server, which adds Himalayas, Working Nomads, Adzuna and career pages on Workday and SmartRecruiters'],
+  next=['Add Adzuna to the server, which needs a free key and covers more countries'],
  ),
  'mobile-real-device-testing': dict(
   repo='mobile-real-device-testing', workflow='ci.yml', report='docs/images/real-device-results.png',
@@ -1454,7 +1454,7 @@ PAGES = {
   repo='automation-coverage-quality-intelligence', workflow='ci.yml', report='docs/images/gate-report-release.png',
   eyebrow='Featured project 17 · Quality engineering · Python',
   title='Automation Coverage & Quality Intelligence',
-  summary='A quality engineering platform on top of existing test automation: it collects the results that pytest, Robot Framework, Selenium/TestNG, Playwright and Cypress suites already produce (JUnit XML, mochawesome, Allure) from 33 repositories, links them to requirements, analyses execution history, decides release quality gates in CI and presents everything in a live report.',
+  summary='A quality engineering platform on top of existing test automation: it collects the results that pytest, Robot Framework, Selenium/TestNG, Playwright and Cypress suites already produce (JUnit XML, mochawesome, Allure) from 35 repositories, links them to requirements, analyses execution history, decides release quality gates in CI and presents everything in a live report.',
   purpose='<p>Each automation framework reports on its own run, but a release decision needs answers across all of them: which requirements are tested, which critical ones have no automated test, what failed and what it puts at risk, which tests are flaky, and whether this build meets the agreed criteria. '
           'This platform answers those questions from the results the frameworks already write. Execution history comes from collected CI result files, while the requirement catalog used by the demonstration is synthetic; the two data sources are kept distinct.</p>',
   stack=[['Language', 'Python 3.12+, one package (qualityintel) with the command qi; pydantic 2 models, mypy --strict'],

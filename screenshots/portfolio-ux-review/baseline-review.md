@@ -63,3 +63,5 @@
 - 2026-12-20: PR #65, CI run 50592406232: 12 captures differ only in the project count 42 -> 43 (each difference one digit-sized box, at most 12x13 px, sizes unchanged; checked side by side). Nothing else changed.
 
 - 2026-12-22: PR #79, CI run 50983121353: 12 captures differ only in the project count 43 -> 44 (each difference one digit-sized box, at most 13x13 px, sizes unchanged; checked side by side). Nothing else changed.
+
+- 2027-01-01: 1 Jan 2027: Quality Intelligence picture, dates and figures of 31 Dec (35 repositories, 5,308 of 5,308); layout unchanged
